@@ -14,12 +14,14 @@ extern "C" {
 extern void ui_Screen1_screen_init(void);
 extern void ui_Screen1_screen_destroy(void);
 extern lv_obj_t * ui_Screen1;
-extern lv_obj_t * ui_Label1;
-extern lv_obj_t * ui_Image3;
+extern lv_obj_t * ui_Container2;
+extern lv_obj_t * ui_Image1;
+extern lv_obj_t * ui_Label5;
 // CUSTOM VARIABLES
 extern lv_obj_t * uic_Screen1;
-extern lv_obj_t * uic_loading_label;
-extern lv_obj_t * uic_jnj_logo_screen1;
+extern lv_obj_t * uic_Container2;
+extern lv_obj_t * uic_jnj_logo;
+extern lv_obj_t * uic_initializing_label;
 
 #ifdef __cplusplus
 } /*extern "C"*/

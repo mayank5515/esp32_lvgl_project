@@ -1,0 +1,3 @@
+C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build/CMakeFiles/ui.dir
+C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build/CMakeFiles/edit_cache.dir
+C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build/CMakeFiles/rebuild_cache.dir

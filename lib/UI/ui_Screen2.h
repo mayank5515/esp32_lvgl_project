@@ -18,15 +18,16 @@ extern lv_obj_t * ui_Container1;
 extern lv_obj_t * ui_Label2;
 extern lv_obj_t * ui_Label3;
 extern lv_obj_t * ui_Bar1;
-extern lv_obj_t * ui_Image2;
-extern lv_obj_t * ui_Image4;
+extern lv_obj_t * ui_Image6;
+extern lv_obj_t * ui_Image8;
+extern lv_obj_t * ui_Label4;
 // CUSTOM VARIABLES
+extern lv_obj_t * uic_Screen2;
 extern lv_obj_t * uic_Container1;
 extern lv_obj_t * uic_hall_effect_label;
 extern lv_obj_t * uic_hall_effect_value;
 extern lv_obj_t * uic_progress_bar1;
-extern lv_obj_t * uic_battery_img;
-extern lv_obj_t * uic_ble_img;
+extern lv_obj_t * uic_sensor_name;
 
 #ifdef __cplusplus
 } /*extern "C"*/

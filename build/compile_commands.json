@@ -1,0 +1,62 @@
+[
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_comp_bar1.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_comp_bar1.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_comp_bar1.c",
+  "output": "CMakeFiles/ui.dir/ui_comp_bar1.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_comp.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_comp.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_comp.c",
+  "output": "CMakeFiles/ui.dir/ui_comp.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_Screen1.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_Screen1.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_Screen1.c",
+  "output": "CMakeFiles/ui.dir/ui_Screen1.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_Screen2.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_Screen2.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_Screen2.c",
+  "output": "CMakeFiles/ui.dir/ui_Screen2.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui.c",
+  "output": "CMakeFiles/ui.dir/ui.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_comp_hook.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_comp_hook.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_comp_hook.c",
+  "output": "CMakeFiles/ui.dir/ui_comp_hook.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_helpers.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_helpers.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_helpers.c",
+  "output": "CMakeFiles/ui.dir/ui_helpers.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_img_355668547.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_img_355668547.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_355668547.c",
+  "output": "CMakeFiles/ui.dir/ui_img_355668547.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_img_white_bluetooth_icon_3_png.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_img_white_bluetooth_icon_3_png.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_white_bluetooth_icon_3_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj"
+},
+{
+  "directory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/build",
+  "command": "C:\\MinGW\\bin\\gcc.exe   -g -o CMakeFiles\\ui.dir\\ui_img_white_battery_icon_3_png.c.obj -c C:\\Users\\PC\\Documents\\PlatformIO\\Projects\\esp32_jnj_board\\lib\\UI\\ui_img_white_battery_icon_3_png.c",
+  "file": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_white_battery_icon_3_png.c",
+  "output": "CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj"
+}
+]

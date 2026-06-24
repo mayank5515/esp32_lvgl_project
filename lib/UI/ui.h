@@ -31,6 +31,7 @@ extern "C" {
 
 #include "ui_Screen1.h"
 #include "ui_Screen2.h"
+#include "ui_Screen3.h"
 
 ///////////////////// VARIABLES ////////////////////
 
@@ -40,9 +41,12 @@ extern "C" {
 extern lv_obj_t * ui____initial_actions0;
 
 // IMAGES AND IMAGE SETS
-LV_IMG_DECLARE(ui_img_542913301);    // assets/Johnson-Johnson-MedTech-Updated-Logo-770x500-1-300x195_2.png
-LV_IMG_DECLARE(ui_img_white_battery_icon_png);    // assets/white_battery_icon.png
-LV_IMG_DECLARE(ui_img_white_bluetooth_icon_1_png);    // assets/white_bluetooth_icon_1.png
+LV_IMG_DECLARE(ui_img_355668547);    // assets/Johnson-Johnson-MedTech-Updated-Logo_3.png
+LV_IMG_DECLARE(ui_img_white_bluetooth_icon_3_png);    // assets/white_bluetooth_icon_3.png
+LV_IMG_DECLARE(ui_img_white_battery_icon_3_png);    // assets/white_battery_icon_3.png
+LV_IMG_DECLARE(ui_img_white_battery_icon_4_png);    // assets/white_battery_icon_4.png
+LV_IMG_DECLARE(ui_img_white_bluetooth_icon_4_png);    // assets/white_bluetooth_icon_4.png
+LV_IMG_DECLARE(ui_img_966378812);    // assets/Johnson-Johnson-MedTech_4.png
 
 // UI INIT
 void ui_init(void);

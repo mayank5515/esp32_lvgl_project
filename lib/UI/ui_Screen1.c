@@ -5,12 +5,14 @@
 
 #include "ui.h"
 
-lv_obj_t *uic_jnj_logo_screen1;
-lv_obj_t *uic_loading_label;
+lv_obj_t *uic_initializing_label;
+lv_obj_t *uic_jnj_logo;
+lv_obj_t *uic_Container2;
 lv_obj_t *uic_Screen1;
 lv_obj_t *ui_Screen1 = NULL;
-lv_obj_t *ui_Label1 = NULL;
-lv_obj_t *ui_Image3 = NULL;
+lv_obj_t *ui_Container2 = NULL;
+lv_obj_t *ui_Image1 = NULL;
+lv_obj_t *ui_Label5 = NULL;
 // event funtions
 
 // build funtions
@@ -19,37 +21,52 @@ void ui_Screen1_screen_init(void)
 {
     ui_Screen1 = lv_obj_create(NULL);
     lv_obj_remove_flag(ui_Screen1, LV_OBJ_FLAG_SCROLLABLE); /// Flags
+    lv_obj_set_style_bg_color(ui_Screen1, lv_color_hex(0x010000), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_Screen1, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    ui_Label1 = lv_label_create(ui_Screen1);
-    lv_obj_set_width(ui_Label1, LV_SIZE_CONTENT);  /// 1
-    lv_obj_set_height(ui_Label1, LV_SIZE_CONTENT); /// 1
-    lv_obj_set_x(ui_Label1, -4);
-    lv_obj_set_y(ui_Label1, 62);
+    ui_Container2 = lv_obj_create(ui_Screen1);
+    lv_obj_remove_style_all(ui_Container2);
+    lv_obj_set_width(ui_Container2, 116);
+    lv_obj_set_height(ui_Container2, 120);
+    lv_obj_set_align(ui_Container2, LV_ALIGN_CENTER);
+    lv_obj_remove_flag(ui_Container2, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE); /// Flags
+    lv_obj_set_style_radius(ui_Container2, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui_Container2, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_Container2, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_width(ui_Container2, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_side(ui_Container2, LV_BORDER_SIDE_FULL, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    lv_label_set_text(ui_Label1, "Loading....");
-    lv_obj_set_align(ui_Label1, LV_ALIGN_CENTER);
+    lv_obj_set_style_border_side(ui_Container2, LV_BORDER_SIDE_FULL, LV_PART_SCROLLBAR | LV_STATE_DEFAULT);
 
-    lv_obj_set_width(ui_Label1, 120);
-    lv_obj_set_style_text_align(
-        ui_Label1,
-        LV_TEXT_ALIGN_LEFT,
-        0);
+    ui_Image1 = lv_image_create(ui_Screen1);
+    lv_image_set_src(ui_Image1, &ui_img_355668547);
+    lv_obj_set_width(ui_Image1, LV_SIZE_CONTENT);  /// 75
+    lv_obj_set_height(ui_Image1, LV_SIZE_CONTENT); /// 48
+    lv_obj_set_x(ui_Image1, 1);
+    lv_obj_set_y(ui_Image1, -12);
+    lv_obj_set_align(ui_Image1, LV_ALIGN_CENTER);
+    lv_obj_add_flag(ui_Image1, LV_OBJ_FLAG_CLICKABLE);     /// Flags
+    lv_obj_remove_flag(ui_Image1, LV_OBJ_FLAG_SCROLLABLE); /// Flags
 
-    lv_obj_set_style_text_font(ui_Label1, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+    ui_Label5 = lv_label_create(ui_Screen1);
+    // lv_obj_set_width(ui_Label5, LV_SIZE_CONTENT);   /// 1
+    // lv_obj_set_height(ui_Label5, LV_SIZE_CONTENT);    /// 1
 
-    ui_Image3 = lv_image_create(ui_Screen1);
-    lv_image_set_src(ui_Image3, &ui_img_542913301);
-    lv_obj_set_width(ui_Image3, LV_SIZE_CONTENT);  /// 150
-    lv_obj_set_height(ui_Image3, LV_SIZE_CONTENT); /// 97
-    lv_obj_set_x(ui_Image3, -3);
-    lv_obj_set_y(ui_Image3, -23);
-    lv_obj_set_align(ui_Image3, LV_ALIGN_CENTER);
-    lv_obj_add_flag(ui_Image3, LV_OBJ_FLAG_CLICKABLE);     /// Flags
-    lv_obj_remove_flag(ui_Image3, LV_OBJ_FLAG_SCROLLABLE); /// Flags
+    lv_obj_set_width(ui_Label5, 90);
+    lv_obj_set_height(ui_Label5, 16);
+
+    lv_obj_set_x(ui_Label5, 20);
+    lv_obj_set_y(ui_Label5, 23);
+    lv_obj_set_align(ui_Label5, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_Label5, "Initializing..");
+    lv_obj_set_style_text_color(ui_Label5, lv_color_hex(0x060606), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_opa(ui_Label5, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_Label5, &lv_font_montserrat_10, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     uic_Screen1 = ui_Screen1;
-    uic_loading_label = ui_Label1;
-    uic_jnj_logo_screen1 = ui_Image3;
+    uic_Container2 = ui_Container2;
+    uic_jnj_logo = ui_Image1;
+    uic_initializing_label = ui_Label5;
 }
 
 void ui_Screen1_screen_destroy(void)
@@ -60,8 +77,10 @@ void ui_Screen1_screen_destroy(void)
     // NULL screen variables
     uic_Screen1 = NULL;
     ui_Screen1 = NULL;
-    uic_loading_label = NULL;
-    ui_Label1 = NULL;
-    uic_jnj_logo_screen1 = NULL;
-    ui_Image3 = NULL;
+    uic_Container2 = NULL;
+    ui_Container2 = NULL;
+    uic_jnj_logo = NULL;
+    ui_Image1 = NULL;
+    uic_initializing_label = NULL;
+    ui_Label5 = NULL;
 }
