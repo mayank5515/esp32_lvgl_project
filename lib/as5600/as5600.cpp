@@ -119,25 +119,57 @@ uint16_t AS5600_ReadRawAngle(void)
     return (((uint16_t)high << 8) | low) & 0x0FFF;
 }
 
+// float AS5600_ReadAngleDegrees(void)
+// {
+//     if (!AS5600_IsMagnetDetected())
+//     {
+//         return -1.0f;
+//     }
+
+//     uint16_t raw = AS5600_ReadRawAngle();
+//     float angle =
+//         ((float)raw * 360.0f) / 4096.0f;
+
+//     float position_mm =
+//         (angle * 10.0f) / 360.0f;
+
+//     Serial.printf(
+//         "RAW=%u ANGLE=%.2f deg POS=%.3f mm\n",
+//         raw,
+//         angle,
+//         position_mm);
+
+//     return ((float)raw * 360.0f) / 4096.0f;
+// }
 float AS5600_ReadAngleDegrees(void)
 {
     if (!AS5600_IsMagnetDetected())
     {
+        Serial.println("AS5600: Magnet NOT detected!");
         return -1.0f;
     }
 
     uint16_t raw = AS5600_ReadRawAngle();
-    float angle =
-        ((float)raw * 360.0f) / 4096.0f;
 
-    float position_mm =
-        (angle * 10.0f) / 360.0f;
+    // Common angle calculation
+    float angle = ((float)raw * 360.0f) / 4096.0f;
 
-    Serial.printf(
-        "RAW=%u ANGLE=%.2f deg POS=%.3f mm\n",
-        raw,
-        angle,
-        position_mm);
+    // ---------- OLD FORMULA ----------
+    float position_old_mm = angle * 0.157f;
 
-    return ((float)raw * 360.0f) / 4096.0f;
+    // ---------- NEW FORMULA ----------
+    float position_new_mm = (angle - 25.0f) * 0.15f;
+
+    // ---------- NEAT PRINT ----------
+    Serial.println("----- AS5600 READING -----");
+
+    // ✅ RAW + ANGLE in one line
+    Serial.printf("RAW=%u | ANGLE=%.2f deg\n", raw, angle);
+
+    Serial.println("---- Position Calculation ----");
+    Serial.printf("OLD (no offset)  : %.3f mm\n", position_old_mm);
+    Serial.printf("NEW (25deg corr) : %.3f mm\n", position_new_mm);
+    Serial.println("------------------------------\n");
+
+    return angle;
 }

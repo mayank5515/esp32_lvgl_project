@@ -14,22 +14,16 @@ extern "C" {
 extern void ui_Screen3_screen_init(void);
 extern void ui_Screen3_screen_destroy(void);
 extern lv_obj_t * ui_Screen3;
-extern lv_obj_t * ui_Container4;
-extern lv_obj_t * ui_Label6;
-extern lv_obj_t * ui_Image2;
-extern lv_obj_t * ui_Image3;
-extern lv_obj_t * ui_Label7;
-extern lv_obj_t * ui_Label8;
-extern lv_obj_t * ui_Label9;
-extern lv_obj_t * ui_Image5;
+extern lv_obj_t * ui_bleIconScreen3;
+extern lv_obj_t * ui_batIconScreen3;
+extern lv_obj_t * ui_anvilAttached;
+extern lv_obj_t * ui_anvilAttachedLabel;
 // CUSTOM VARIABLES
-extern lv_obj_t * uic_Container4;
-extern lv_obj_t * uic_trocar_label;
-extern lv_obj_t * uic_bat_icon;
-extern lv_obj_t * uic_ble_icon;
-extern lv_obj_t * uic_sensor_value;
-extern lv_obj_t * uic_sensor_as5600_name;
-extern lv_obj_t * uic_jnj_bottom_left_logo;
+extern lv_obj_t * uic_Screen3;
+extern lv_obj_t * uic_bleIconScreen3;
+extern lv_obj_t * uic_batIconScreen3;
+extern lv_obj_t * uic_anvilAttached;
+extern lv_obj_t * uic_anvilAttachedLabel;
 
 #ifdef __cplusplus
 } /*extern "C"*/

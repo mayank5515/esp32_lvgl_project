@@ -23,8 +23,6 @@ extern "C" {
 #endif
 
 #include "ui_helpers.h"
-#include "ui_comp.h"
-#include "ui_comp_hook.h"
 #include "ui_events.h"
 
 ///////////////////// SCREENS ////////////////////
@@ -32,6 +30,7 @@ extern "C" {
 #include "ui_Screen1.h"
 #include "ui_Screen2.h"
 #include "ui_Screen3.h"
+#include "ui_Screen4.h"
 
 ///////////////////// VARIABLES ////////////////////
 
@@ -42,11 +41,11 @@ extern lv_obj_t * ui____initial_actions0;
 
 // IMAGES AND IMAGE SETS
 LV_IMG_DECLARE(ui_img_355668547);    // assets/Johnson-Johnson-MedTech-Updated-Logo_3.png
-LV_IMG_DECLARE(ui_img_white_bluetooth_icon_3_png);    // assets/white_bluetooth_icon_3.png
-LV_IMG_DECLARE(ui_img_white_battery_icon_3_png);    // assets/white_battery_icon_3.png
-LV_IMG_DECLARE(ui_img_white_battery_icon_4_png);    // assets/white_battery_icon_4.png
 LV_IMG_DECLARE(ui_img_white_bluetooth_icon_4_png);    // assets/white_bluetooth_icon_4.png
+LV_IMG_DECLARE(ui_img_white_battery_icon_4_png);    // assets/white_battery_icon_4.png
 LV_IMG_DECLARE(ui_img_966378812);    // assets/Johnson-Johnson-MedTech_4.png
+LV_IMG_DECLARE(ui_img_anvil_attached_image_2_png);    // assets/anvil_attached_image_2.png
+LV_IMG_DECLARE(ui_img_anvil_firing_image_2_png);    // assets/anvil_firing_image_2.png
 
 // UI INIT
 void ui_init(void);

@@ -25,7 +25,7 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 12,
+				"line" : 16,
 				"parent" : 0
 			}
 		]
@@ -56,7 +56,11 @@
 				6,
 				7,
 				8,
-				9
+				9,
+				10,
+				11,
+				12,
+				13
 			]
 		}
 	],
@@ -83,7 +87,11 @@
 				6,
 				7,
 				8,
-				9
+				9,
+				10,
+				11,
+				12,
+				13
 			]
 		}
 	],
@@ -111,6 +119,12 @@
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
 			"path" : "ui_Screen2.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "ui_Screen3.c",
 			"sourceGroupIndex" : 0
 		},
 		{
@@ -147,6 +161,24 @@
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
 			"path" : "ui_img_white_battery_icon_3_png.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "ui_img_white_battery_icon_4_png.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "ui_img_white_bluetooth_icon_4_png.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "ui_img_966378812.c",
 			"sourceGroupIndex" : 0
 		}
 	],

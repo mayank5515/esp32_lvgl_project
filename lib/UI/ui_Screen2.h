@@ -14,20 +14,22 @@ extern "C" {
 extern void ui_Screen2_screen_init(void);
 extern void ui_Screen2_screen_destroy(void);
 extern lv_obj_t * ui_Screen2;
+extern lv_obj_t * ui_bleIconScreen2;
+extern lv_obj_t * ui_batIconScreen2;
 extern lv_obj_t * ui_Container1;
-extern lv_obj_t * ui_Label2;
-extern lv_obj_t * ui_Label3;
-extern lv_obj_t * ui_Bar1;
-extern lv_obj_t * ui_Image6;
-extern lv_obj_t * ui_Image8;
-extern lv_obj_t * ui_Label4;
+extern lv_obj_t * ui_trocarLabel;
+extern lv_obj_t * ui_hallSensorValue;
+extern lv_obj_t * ui_sensorName;
+extern lv_obj_t * ui_jnjLogo2;
 // CUSTOM VARIABLES
 extern lv_obj_t * uic_Screen2;
+extern lv_obj_t * uic_bleIconScreen2;
+extern lv_obj_t * uic_batIconScreen2;
 extern lv_obj_t * uic_Container1;
-extern lv_obj_t * uic_hall_effect_label;
-extern lv_obj_t * uic_hall_effect_value;
-extern lv_obj_t * uic_progress_bar1;
-extern lv_obj_t * uic_sensor_name;
+extern lv_obj_t * uic_trocarLabel;
+extern lv_obj_t * uic_hallSensorValue;
+extern lv_obj_t * uic_sensorName;
+extern lv_obj_t * uic_jnjLogo2;
 
 #ifdef __cplusplus
 } /*extern "C"*/

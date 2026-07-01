@@ -200,6 +200,30 @@ ui_Screen2.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_Screen2.c.s
 .PHONY : ui_Screen2.c.s
 
+ui_Screen3.obj: ui_Screen3.c.obj
+.PHONY : ui_Screen3.obj
+
+# target to build an object file
+ui_Screen3.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_Screen3.c.obj
+.PHONY : ui_Screen3.c.obj
+
+ui_Screen3.i: ui_Screen3.c.i
+.PHONY : ui_Screen3.i
+
+# target to preprocess a source file
+ui_Screen3.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_Screen3.c.i
+.PHONY : ui_Screen3.c.i
+
+ui_Screen3.s: ui_Screen3.c.s
+.PHONY : ui_Screen3.s
+
+# target to generate assembly for a file
+ui_Screen3.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_Screen3.c.s
+.PHONY : ui_Screen3.c.s
+
 ui_comp.obj: ui_comp.c.obj
 .PHONY : ui_comp.obj
 
@@ -320,6 +344,30 @@ ui_img_355668547.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_355668547.c.s
 .PHONY : ui_img_355668547.c.s
 
+ui_img_966378812.obj: ui_img_966378812.c.obj
+.PHONY : ui_img_966378812.obj
+
+# target to build an object file
+ui_img_966378812.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_966378812.c.obj
+.PHONY : ui_img_966378812.c.obj
+
+ui_img_966378812.i: ui_img_966378812.c.i
+.PHONY : ui_img_966378812.i
+
+# target to preprocess a source file
+ui_img_966378812.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_966378812.c.i
+.PHONY : ui_img_966378812.c.i
+
+ui_img_966378812.s: ui_img_966378812.c.s
+.PHONY : ui_img_966378812.s
+
+# target to generate assembly for a file
+ui_img_966378812.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_966378812.c.s
+.PHONY : ui_img_966378812.c.s
+
 ui_img_white_battery_icon_3_png.obj: ui_img_white_battery_icon_3_png.c.obj
 .PHONY : ui_img_white_battery_icon_3_png.obj
 
@@ -343,6 +391,30 @@ ui_img_white_battery_icon_3_png.s: ui_img_white_battery_icon_3_png.c.s
 ui_img_white_battery_icon_3_png.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.s
 .PHONY : ui_img_white_battery_icon_3_png.c.s
+
+ui_img_white_battery_icon_4_png.obj: ui_img_white_battery_icon_4_png.c.obj
+.PHONY : ui_img_white_battery_icon_4_png.obj
+
+# target to build an object file
+ui_img_white_battery_icon_4_png.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.obj
+.PHONY : ui_img_white_battery_icon_4_png.c.obj
+
+ui_img_white_battery_icon_4_png.i: ui_img_white_battery_icon_4_png.c.i
+.PHONY : ui_img_white_battery_icon_4_png.i
+
+# target to preprocess a source file
+ui_img_white_battery_icon_4_png.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.i
+.PHONY : ui_img_white_battery_icon_4_png.c.i
+
+ui_img_white_battery_icon_4_png.s: ui_img_white_battery_icon_4_png.c.s
+.PHONY : ui_img_white_battery_icon_4_png.s
+
+# target to generate assembly for a file
+ui_img_white_battery_icon_4_png.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.s
+.PHONY : ui_img_white_battery_icon_4_png.c.s
 
 ui_img_white_bluetooth_icon_3_png.obj: ui_img_white_bluetooth_icon_3_png.c.obj
 .PHONY : ui_img_white_bluetooth_icon_3_png.obj
@@ -368,6 +440,30 @@ ui_img_white_bluetooth_icon_3_png.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.s
 .PHONY : ui_img_white_bluetooth_icon_3_png.c.s
 
+ui_img_white_bluetooth_icon_4_png.obj: ui_img_white_bluetooth_icon_4_png.c.obj
+.PHONY : ui_img_white_bluetooth_icon_4_png.obj
+
+# target to build an object file
+ui_img_white_bluetooth_icon_4_png.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.obj
+.PHONY : ui_img_white_bluetooth_icon_4_png.c.obj
+
+ui_img_white_bluetooth_icon_4_png.i: ui_img_white_bluetooth_icon_4_png.c.i
+.PHONY : ui_img_white_bluetooth_icon_4_png.i
+
+# target to preprocess a source file
+ui_img_white_bluetooth_icon_4_png.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.i
+.PHONY : ui_img_white_bluetooth_icon_4_png.c.i
+
+ui_img_white_bluetooth_icon_4_png.s: ui_img_white_bluetooth_icon_4_png.c.s
+.PHONY : ui_img_white_bluetooth_icon_4_png.s
+
+# target to generate assembly for a file
+ui_img_white_bluetooth_icon_4_png.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.s
+.PHONY : ui_img_white_bluetooth_icon_4_png.c.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -386,6 +482,9 @@ help:
 	@echo ... ui_Screen2.obj
 	@echo ... ui_Screen2.i
 	@echo ... ui_Screen2.s
+	@echo ... ui_Screen3.obj
+	@echo ... ui_Screen3.i
+	@echo ... ui_Screen3.s
 	@echo ... ui_comp.obj
 	@echo ... ui_comp.i
 	@echo ... ui_comp.s
@@ -401,12 +500,21 @@ help:
 	@echo ... ui_img_355668547.obj
 	@echo ... ui_img_355668547.i
 	@echo ... ui_img_355668547.s
+	@echo ... ui_img_966378812.obj
+	@echo ... ui_img_966378812.i
+	@echo ... ui_img_966378812.s
 	@echo ... ui_img_white_battery_icon_3_png.obj
 	@echo ... ui_img_white_battery_icon_3_png.i
 	@echo ... ui_img_white_battery_icon_3_png.s
+	@echo ... ui_img_white_battery_icon_4_png.obj
+	@echo ... ui_img_white_battery_icon_4_png.i
+	@echo ... ui_img_white_battery_icon_4_png.s
 	@echo ... ui_img_white_bluetooth_icon_3_png.obj
 	@echo ... ui_img_white_bluetooth_icon_3_png.i
 	@echo ... ui_img_white_bluetooth_icon_3_png.s
+	@echo ... ui_img_white_bluetooth_icon_4_png.obj
+	@echo ... ui_img_white_bluetooth_icon_4_png.i
+	@echo ... ui_img_white_bluetooth_icon_4_png.s
 .PHONY : help
 
 

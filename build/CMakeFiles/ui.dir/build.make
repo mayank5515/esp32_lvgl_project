@@ -127,10 +127,24 @@ CMakeFiles/ui.dir/ui_Screen2.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/ui.dir/ui_Screen2.c.s"
 	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_Screen2.c -o CMakeFiles\ui.dir\ui_Screen2.c.s
 
+CMakeFiles/ui.dir/ui_Screen3.c.obj: CMakeFiles/ui.dir/flags.make
+CMakeFiles/ui.dir/ui_Screen3.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_Screen3.c
+CMakeFiles/ui.dir/ui_Screen3.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/ui.dir/ui_Screen3.c.obj"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_Screen3.c.obj -MF CMakeFiles\ui.dir\ui_Screen3.c.obj.d -o CMakeFiles\ui.dir\ui_Screen3.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_Screen3.c
+
+CMakeFiles/ui.dir/ui_Screen3.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/ui.dir/ui_Screen3.c.i"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_Screen3.c > CMakeFiles\ui.dir\ui_Screen3.c.i
+
+CMakeFiles/ui.dir/ui_Screen3.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/ui.dir/ui_Screen3.c.s"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_Screen3.c -o CMakeFiles\ui.dir\ui_Screen3.c.s
+
 CMakeFiles/ui.dir/ui.c.obj: CMakeFiles/ui.dir/flags.make
 CMakeFiles/ui.dir/ui.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui.c
 CMakeFiles/ui.dir/ui.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/ui.dir/ui.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/ui.dir/ui.c.obj"
 	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui.c.obj -MF CMakeFiles\ui.dir\ui.c.obj.d -o CMakeFiles\ui.dir\ui.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui.c
 
 CMakeFiles/ui.dir/ui.c.i: cmake_force
@@ -144,7 +158,7 @@ CMakeFiles/ui.dir/ui.c.s: cmake_force
 CMakeFiles/ui.dir/ui_comp_hook.c.obj: CMakeFiles/ui.dir/flags.make
 CMakeFiles/ui.dir/ui_comp_hook.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_comp_hook.c
 CMakeFiles/ui.dir/ui_comp_hook.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/ui.dir/ui_comp_hook.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/ui.dir/ui_comp_hook.c.obj"
 	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_comp_hook.c.obj -MF CMakeFiles\ui.dir\ui_comp_hook.c.obj.d -o CMakeFiles\ui.dir\ui_comp_hook.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_comp_hook.c
 
 CMakeFiles/ui.dir/ui_comp_hook.c.i: cmake_force
@@ -158,7 +172,7 @@ CMakeFiles/ui.dir/ui_comp_hook.c.s: cmake_force
 CMakeFiles/ui.dir/ui_helpers.c.obj: CMakeFiles/ui.dir/flags.make
 CMakeFiles/ui.dir/ui_helpers.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_helpers.c
 CMakeFiles/ui.dir/ui_helpers.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/ui.dir/ui_helpers.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/ui.dir/ui_helpers.c.obj"
 	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_helpers.c.obj -MF CMakeFiles\ui.dir\ui_helpers.c.obj.d -o CMakeFiles\ui.dir\ui_helpers.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_helpers.c
 
 CMakeFiles/ui.dir/ui_helpers.c.i: cmake_force
@@ -172,7 +186,7 @@ CMakeFiles/ui.dir/ui_helpers.c.s: cmake_force
 CMakeFiles/ui.dir/ui_img_355668547.c.obj: CMakeFiles/ui.dir/flags.make
 CMakeFiles/ui.dir/ui_img_355668547.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_355668547.c
 CMakeFiles/ui.dir/ui_img_355668547.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/ui.dir/ui_img_355668547.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/ui.dir/ui_img_355668547.c.obj"
 	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_img_355668547.c.obj -MF CMakeFiles\ui.dir\ui_img_355668547.c.obj.d -o CMakeFiles\ui.dir\ui_img_355668547.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_355668547.c
 
 CMakeFiles/ui.dir/ui_img_355668547.c.i: cmake_force
@@ -186,7 +200,7 @@ CMakeFiles/ui.dir/ui_img_355668547.c.s: cmake_force
 CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj: CMakeFiles/ui.dir/flags.make
 CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_white_bluetooth_icon_3_png.c
 CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj"
 	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj -MF CMakeFiles\ui.dir\ui_img_white_bluetooth_icon_3_png.c.obj.d -o CMakeFiles\ui.dir\ui_img_white_bluetooth_icon_3_png.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_bluetooth_icon_3_png.c
 
 CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.i: cmake_force
@@ -200,7 +214,7 @@ CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.s: cmake_force
 CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj: CMakeFiles/ui.dir/flags.make
 CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_white_battery_icon_3_png.c
 CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj"
 	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj -MF CMakeFiles\ui.dir\ui_img_white_battery_icon_3_png.c.obj.d -o CMakeFiles\ui.dir\ui_img_white_battery_icon_3_png.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_battery_icon_3_png.c
 
 CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.i: cmake_force
@@ -211,18 +225,64 @@ CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.s"
 	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_battery_icon_3_png.c -o CMakeFiles\ui.dir\ui_img_white_battery_icon_3_png.c.s
 
+CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.obj: CMakeFiles/ui.dir/flags.make
+CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_white_battery_icon_4_png.c
+CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.obj"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.obj -MF CMakeFiles\ui.dir\ui_img_white_battery_icon_4_png.c.obj.d -o CMakeFiles\ui.dir\ui_img_white_battery_icon_4_png.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_battery_icon_4_png.c
+
+CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.i"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_battery_icon_4_png.c > CMakeFiles\ui.dir\ui_img_white_battery_icon_4_png.c.i
+
+CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.s"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_battery_icon_4_png.c -o CMakeFiles\ui.dir\ui_img_white_battery_icon_4_png.c.s
+
+CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.obj: CMakeFiles/ui.dir/flags.make
+CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_white_bluetooth_icon_4_png.c
+CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.obj"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.obj -MF CMakeFiles\ui.dir\ui_img_white_bluetooth_icon_4_png.c.obj.d -o CMakeFiles\ui.dir\ui_img_white_bluetooth_icon_4_png.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_bluetooth_icon_4_png.c
+
+CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.i"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_bluetooth_icon_4_png.c > CMakeFiles\ui.dir\ui_img_white_bluetooth_icon_4_png.c.i
+
+CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.s"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_white_bluetooth_icon_4_png.c -o CMakeFiles\ui.dir\ui_img_white_bluetooth_icon_4_png.c.s
+
+CMakeFiles/ui.dir/ui_img_966378812.c.obj: CMakeFiles/ui.dir/flags.make
+CMakeFiles/ui.dir/ui_img_966378812.c.obj: C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/ui_img_966378812.c
+CMakeFiles/ui.dir/ui_img_966378812.c.obj: CMakeFiles/ui.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object CMakeFiles/ui.dir/ui_img_966378812.c.obj"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/ui.dir/ui_img_966378812.c.obj -MF CMakeFiles\ui.dir\ui_img_966378812.c.obj.d -o CMakeFiles\ui.dir\ui_img_966378812.c.obj -c C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_966378812.c
+
+CMakeFiles/ui.dir/ui_img_966378812.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/ui.dir/ui_img_966378812.c.i"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_966378812.c > CMakeFiles\ui.dir\ui_img_966378812.c.i
+
+CMakeFiles/ui.dir/ui_img_966378812.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/ui.dir/ui_img_966378812.c.s"
+	C:\MinGW\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\lib\UI\ui_img_966378812.c -o CMakeFiles\ui.dir\ui_img_966378812.c.s
+
 # Object files for target ui
 ui_OBJECTS = \
 "CMakeFiles/ui.dir/ui_comp_bar1.c.obj" \
 "CMakeFiles/ui.dir/ui_comp.c.obj" \
 "CMakeFiles/ui.dir/ui_Screen1.c.obj" \
 "CMakeFiles/ui.dir/ui_Screen2.c.obj" \
+"CMakeFiles/ui.dir/ui_Screen3.c.obj" \
 "CMakeFiles/ui.dir/ui.c.obj" \
 "CMakeFiles/ui.dir/ui_comp_hook.c.obj" \
 "CMakeFiles/ui.dir/ui_helpers.c.obj" \
 "CMakeFiles/ui.dir/ui_img_355668547.c.obj" \
 "CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj" \
-"CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj"
+"CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj" \
+"CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.obj" \
+"CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.obj" \
+"CMakeFiles/ui.dir/ui_img_966378812.c.obj"
 
 # External object files for target ui
 ui_EXTERNAL_OBJECTS =
@@ -231,15 +291,19 @@ libui.a: CMakeFiles/ui.dir/ui_comp_bar1.c.obj
 libui.a: CMakeFiles/ui.dir/ui_comp.c.obj
 libui.a: CMakeFiles/ui.dir/ui_Screen1.c.obj
 libui.a: CMakeFiles/ui.dir/ui_Screen2.c.obj
+libui.a: CMakeFiles/ui.dir/ui_Screen3.c.obj
 libui.a: CMakeFiles/ui.dir/ui.c.obj
 libui.a: CMakeFiles/ui.dir/ui_comp_hook.c.obj
 libui.a: CMakeFiles/ui.dir/ui_helpers.c.obj
 libui.a: CMakeFiles/ui.dir/ui_img_355668547.c.obj
 libui.a: CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj
 libui.a: CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj
+libui.a: CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.obj
+libui.a: CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_4_png.c.obj
+libui.a: CMakeFiles/ui.dir/ui_img_966378812.c.obj
 libui.a: CMakeFiles/ui.dir/build.make
 libui.a: CMakeFiles/ui.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking C static library libui.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\PC\Documents\PlatformIO\Projects\esp32_jnj_board\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking C static library libui.a"
 	$(CMAKE_COMMAND) -P CMakeFiles\ui.dir\cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\ui.dir\link.txt --verbose=$(VERBOSE)
 
