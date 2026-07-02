@@ -5,22 +5,22 @@
 
 #include "ui.h"
 
-lv_obj_t * uic_jnjLogo2;
-lv_obj_t * uic_sensorName;
-lv_obj_t * uic_hallSensorValue;
-lv_obj_t * uic_trocarLabel;
-lv_obj_t * uic_Container1;
-lv_obj_t * uic_batIconScreen2;
-lv_obj_t * uic_bleIconScreen2;
-lv_obj_t * uic_Screen2;
-lv_obj_t * ui_Screen2 = NULL;
-lv_obj_t * ui_bleIconScreen2 = NULL;
-lv_obj_t * ui_batIconScreen2 = NULL;
-lv_obj_t * ui_Container1 = NULL;
-lv_obj_t * ui_trocarLabel = NULL;
-lv_obj_t * ui_hallSensorValue = NULL;
-lv_obj_t * ui_sensorName = NULL;
-lv_obj_t * ui_jnjLogo2 = NULL;
+lv_obj_t *uic_jnjLogo2;
+lv_obj_t *uic_sensorName;
+lv_obj_t *uic_hallSensorValue;
+lv_obj_t *uic_trocarLabel;
+lv_obj_t *uic_Container1;
+lv_obj_t *uic_batIconScreen2;
+lv_obj_t *uic_bleIconScreen2;
+lv_obj_t *uic_Screen2;
+lv_obj_t *ui_Screen2 = NULL;
+lv_obj_t *ui_bleIconScreen2 = NULL;
+lv_obj_t *ui_batIconScreen2 = NULL;
+lv_obj_t *ui_Container1 = NULL;
+lv_obj_t *ui_trocarLabel = NULL;
+lv_obj_t *ui_hallSensorValue = NULL;
+lv_obj_t *ui_sensorName = NULL;
+lv_obj_t *ui_jnjLogo2 = NULL;
 // event funtions
 
 // build funtions
@@ -28,27 +28,27 @@ lv_obj_t * ui_jnjLogo2 = NULL;
 void ui_Screen2_screen_init(void)
 {
     ui_Screen2 = lv_obj_create(NULL);
-    lv_obj_remove_flag(ui_Screen2, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_remove_flag(ui_Screen2, LV_OBJ_FLAG_SCROLLABLE); /// Flags
 
     ui_bleIconScreen2 = lv_image_create(ui_Screen2);
     lv_image_set_src(ui_bleIconScreen2, &ui_img_white_bluetooth_icon_4_png);
-    lv_obj_set_width(ui_bleIconScreen2, LV_SIZE_CONTENT);   /// 10
-    lv_obj_set_height(ui_bleIconScreen2, LV_SIZE_CONTENT);    /// 10
+    lv_obj_set_width(ui_bleIconScreen2, LV_SIZE_CONTENT);  /// 10
+    lv_obj_set_height(ui_bleIconScreen2, LV_SIZE_CONTENT); /// 10
     lv_obj_set_x(ui_bleIconScreen2, -49);
     lv_obj_set_y(ui_bleIconScreen2, -58);
     lv_obj_set_align(ui_bleIconScreen2, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_bleIconScreen2, LV_OBJ_FLAG_CLICKABLE);     /// Flags
-    lv_obj_remove_flag(ui_bleIconScreen2, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_remove_flag(ui_bleIconScreen2, LV_OBJ_FLAG_SCROLLABLE); /// Flags
 
     ui_batIconScreen2 = lv_image_create(ui_Screen2);
     lv_image_set_src(ui_batIconScreen2, &ui_img_white_battery_icon_4_png);
-    lv_obj_set_width(ui_batIconScreen2, LV_SIZE_CONTENT);   /// 10
-    lv_obj_set_height(ui_batIconScreen2, LV_SIZE_CONTENT);    /// 10
+    lv_obj_set_width(ui_batIconScreen2, LV_SIZE_CONTENT);  /// 10
+    lv_obj_set_height(ui_batIconScreen2, LV_SIZE_CONTENT); /// 10
     lv_obj_set_x(ui_batIconScreen2, 46);
     lv_obj_set_y(ui_batIconScreen2, -58);
     lv_obj_set_align(ui_batIconScreen2, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_batIconScreen2, LV_OBJ_FLAG_CLICKABLE);     /// Flags
-    lv_obj_remove_flag(ui_batIconScreen2, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_remove_flag(ui_batIconScreen2, LV_OBJ_FLAG_SCROLLABLE); /// Flags
 
     ui_Container1 = lv_obj_create(ui_Screen2);
     lv_obj_remove_style_all(ui_Container1);
@@ -57,14 +57,14 @@ void ui_Screen2_screen_init(void)
     lv_obj_set_x(ui_Container1, 0);
     lv_obj_set_y(ui_Container1, 11);
     lv_obj_set_align(ui_Container1, LV_ALIGN_CENTER);
-    lv_obj_remove_flag(ui_Container1, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_remove_flag(ui_Container1, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE); /// Flags
     lv_obj_set_style_radius(ui_Container1, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_Container1, lv_color_hex(0xFFFFFF), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_opa(ui_Container1, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_trocarLabel = lv_label_create(ui_Screen2);
-    lv_obj_set_width(ui_trocarLabel, LV_SIZE_CONTENT);   /// 1
-    lv_obj_set_height(ui_trocarLabel, LV_SIZE_CONTENT);    /// 1
+    lv_obj_set_width(ui_trocarLabel, LV_SIZE_CONTENT);  /// 1
+    lv_obj_set_height(ui_trocarLabel, LV_SIZE_CONTENT); /// 1
     lv_obj_set_x(ui_trocarLabel, -2);
     lv_obj_set_y(ui_trocarLabel, -36);
     lv_obj_set_align(ui_trocarLabel, LV_ALIGN_CENTER);
@@ -74,19 +74,19 @@ void ui_Screen2_screen_init(void)
     lv_obj_set_style_text_font(ui_trocarLabel, &lv_font_montserrat_8, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_hallSensorValue = lv_label_create(ui_Screen2);
-    lv_obj_set_width(ui_hallSensorValue, LV_SIZE_CONTENT);   /// 1
-    lv_obj_set_height(ui_hallSensorValue, LV_SIZE_CONTENT);    /// 1
+    lv_obj_set_width(ui_hallSensorValue, LV_SIZE_CONTENT);  /// 1
+    lv_obj_set_height(ui_hallSensorValue, LV_SIZE_CONTENT); /// 1
     lv_obj_set_x(ui_hallSensorValue, 0);
     lv_obj_set_y(ui_hallSensorValue, -20);
     lv_obj_set_align(ui_hallSensorValue, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_hallSensorValue, "00.000 mm");
+    lv_label_set_text(ui_hallSensorValue, "NO MAG");
     lv_obj_set_style_text_color(ui_hallSensorValue, lv_color_hex(0x0F57E3), LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_opa(ui_hallSensorValue, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_hallSensorValue, &lv_font_montserrat_10, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_sensorName = lv_label_create(ui_Screen2);
-    lv_obj_set_width(ui_sensorName, LV_SIZE_CONTENT);   /// 1
-    lv_obj_set_height(ui_sensorName, LV_SIZE_CONTENT);    /// 1
+    lv_obj_set_width(ui_sensorName, LV_SIZE_CONTENT);  /// 1
+    lv_obj_set_height(ui_sensorName, LV_SIZE_CONTENT); /// 1
     lv_obj_set_x(ui_sensorName, 18);
     lv_obj_set_y(ui_sensorName, -3);
     lv_obj_set_align(ui_sensorName, LV_ALIGN_CENTER);
@@ -99,13 +99,13 @@ void ui_Screen2_screen_init(void)
 
     ui_jnjLogo2 = lv_image_create(ui_Screen2);
     lv_image_set_src(ui_jnjLogo2, &ui_img_966378812);
-    lv_obj_set_width(ui_jnjLogo2, LV_SIZE_CONTENT);   /// 55
-    lv_obj_set_height(ui_jnjLogo2, LV_SIZE_CONTENT);    /// 35
+    lv_obj_set_width(ui_jnjLogo2, LV_SIZE_CONTENT);  /// 55
+    lv_obj_set_height(ui_jnjLogo2, LV_SIZE_CONTENT); /// 35
     lv_obj_set_x(ui_jnjLogo2, -35);
     lv_obj_set_y(ui_jnjLogo2, 53);
     lv_obj_set_align(ui_jnjLogo2, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_jnjLogo2, LV_OBJ_FLAG_CLICKABLE);     /// Flags
-    lv_obj_remove_flag(ui_jnjLogo2, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_remove_flag(ui_jnjLogo2, LV_OBJ_FLAG_SCROLLABLE); /// Flags
 
     uic_Screen2 = ui_Screen2;
     uic_bleIconScreen2 = ui_bleIconScreen2;
@@ -115,12 +115,12 @@ void ui_Screen2_screen_init(void)
     uic_hallSensorValue = ui_hallSensorValue;
     uic_sensorName = ui_sensorName;
     uic_jnjLogo2 = ui_jnjLogo2;
-
 }
 
 void ui_Screen2_screen_destroy(void)
 {
-    if(ui_Screen2) lv_obj_del(ui_Screen2);
+    if (ui_Screen2)
+        lv_obj_del(ui_Screen2);
 
     // NULL screen variables
     uic_Screen2 = NULL;
@@ -139,5 +139,4 @@ void ui_Screen2_screen_destroy(void)
     ui_sensorName = NULL;
     uic_jnjLogo2 = NULL;
     ui_jnjLogo2 = NULL;
-
 }

@@ -224,53 +224,29 @@ ui_Screen3.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_Screen3.c.s
 .PHONY : ui_Screen3.c.s
 
-ui_comp.obj: ui_comp.c.obj
-.PHONY : ui_comp.obj
+ui_Screen4.obj: ui_Screen4.c.obj
+.PHONY : ui_Screen4.obj
 
 # target to build an object file
-ui_comp.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_comp.c.obj
-.PHONY : ui_comp.c.obj
+ui_Screen4.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_Screen4.c.obj
+.PHONY : ui_Screen4.c.obj
 
-ui_comp.i: ui_comp.c.i
-.PHONY : ui_comp.i
-
-# target to preprocess a source file
-ui_comp.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_comp.c.i
-.PHONY : ui_comp.c.i
-
-ui_comp.s: ui_comp.c.s
-.PHONY : ui_comp.s
-
-# target to generate assembly for a file
-ui_comp.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_comp.c.s
-.PHONY : ui_comp.c.s
-
-ui_comp_bar1.obj: ui_comp_bar1.c.obj
-.PHONY : ui_comp_bar1.obj
-
-# target to build an object file
-ui_comp_bar1.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_comp_bar1.c.obj
-.PHONY : ui_comp_bar1.c.obj
-
-ui_comp_bar1.i: ui_comp_bar1.c.i
-.PHONY : ui_comp_bar1.i
+ui_Screen4.i: ui_Screen4.c.i
+.PHONY : ui_Screen4.i
 
 # target to preprocess a source file
-ui_comp_bar1.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_comp_bar1.c.i
-.PHONY : ui_comp_bar1.c.i
+ui_Screen4.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_Screen4.c.i
+.PHONY : ui_Screen4.c.i
 
-ui_comp_bar1.s: ui_comp_bar1.c.s
-.PHONY : ui_comp_bar1.s
+ui_Screen4.s: ui_Screen4.c.s
+.PHONY : ui_Screen4.s
 
 # target to generate assembly for a file
-ui_comp_bar1.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_comp_bar1.c.s
-.PHONY : ui_comp_bar1.c.s
+ui_Screen4.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_Screen4.c.s
+.PHONY : ui_Screen4.c.s
 
 ui_comp_hook.obj: ui_comp_hook.c.obj
 .PHONY : ui_comp_hook.obj
@@ -368,29 +344,53 @@ ui_img_966378812.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_966378812.c.s
 .PHONY : ui_img_966378812.c.s
 
-ui_img_white_battery_icon_3_png.obj: ui_img_white_battery_icon_3_png.c.obj
-.PHONY : ui_img_white_battery_icon_3_png.obj
+ui_img_anvil_attached_image_2_png.obj: ui_img_anvil_attached_image_2_png.c.obj
+.PHONY : ui_img_anvil_attached_image_2_png.obj
 
 # target to build an object file
-ui_img_white_battery_icon_3_png.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.obj
-.PHONY : ui_img_white_battery_icon_3_png.c.obj
+ui_img_anvil_attached_image_2_png.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_anvil_attached_image_2_png.c.obj
+.PHONY : ui_img_anvil_attached_image_2_png.c.obj
 
-ui_img_white_battery_icon_3_png.i: ui_img_white_battery_icon_3_png.c.i
-.PHONY : ui_img_white_battery_icon_3_png.i
+ui_img_anvil_attached_image_2_png.i: ui_img_anvil_attached_image_2_png.c.i
+.PHONY : ui_img_anvil_attached_image_2_png.i
 
 # target to preprocess a source file
-ui_img_white_battery_icon_3_png.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.i
-.PHONY : ui_img_white_battery_icon_3_png.c.i
+ui_img_anvil_attached_image_2_png.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_anvil_attached_image_2_png.c.i
+.PHONY : ui_img_anvil_attached_image_2_png.c.i
 
-ui_img_white_battery_icon_3_png.s: ui_img_white_battery_icon_3_png.c.s
-.PHONY : ui_img_white_battery_icon_3_png.s
+ui_img_anvil_attached_image_2_png.s: ui_img_anvil_attached_image_2_png.c.s
+.PHONY : ui_img_anvil_attached_image_2_png.s
 
 # target to generate assembly for a file
-ui_img_white_battery_icon_3_png.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_battery_icon_3_png.c.s
-.PHONY : ui_img_white_battery_icon_3_png.c.s
+ui_img_anvil_attached_image_2_png.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_anvil_attached_image_2_png.c.s
+.PHONY : ui_img_anvil_attached_image_2_png.c.s
+
+ui_img_anvil_firing_image_2_png.obj: ui_img_anvil_firing_image_2_png.c.obj
+.PHONY : ui_img_anvil_firing_image_2_png.obj
+
+# target to build an object file
+ui_img_anvil_firing_image_2_png.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_anvil_firing_image_2_png.c.obj
+.PHONY : ui_img_anvil_firing_image_2_png.c.obj
+
+ui_img_anvil_firing_image_2_png.i: ui_img_anvil_firing_image_2_png.c.i
+.PHONY : ui_img_anvil_firing_image_2_png.i
+
+# target to preprocess a source file
+ui_img_anvil_firing_image_2_png.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_anvil_firing_image_2_png.c.i
+.PHONY : ui_img_anvil_firing_image_2_png.c.i
+
+ui_img_anvil_firing_image_2_png.s: ui_img_anvil_firing_image_2_png.c.s
+.PHONY : ui_img_anvil_firing_image_2_png.s
+
+# target to generate assembly for a file
+ui_img_anvil_firing_image_2_png.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_anvil_firing_image_2_png.c.s
+.PHONY : ui_img_anvil_firing_image_2_png.c.s
 
 ui_img_white_battery_icon_4_png.obj: ui_img_white_battery_icon_4_png.c.obj
 .PHONY : ui_img_white_battery_icon_4_png.obj
@@ -415,30 +415,6 @@ ui_img_white_battery_icon_4_png.s: ui_img_white_battery_icon_4_png.c.s
 ui_img_white_battery_icon_4_png.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_battery_icon_4_png.c.s
 .PHONY : ui_img_white_battery_icon_4_png.c.s
-
-ui_img_white_bluetooth_icon_3_png.obj: ui_img_white_bluetooth_icon_3_png.c.obj
-.PHONY : ui_img_white_bluetooth_icon_3_png.obj
-
-# target to build an object file
-ui_img_white_bluetooth_icon_3_png.c.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.obj
-.PHONY : ui_img_white_bluetooth_icon_3_png.c.obj
-
-ui_img_white_bluetooth_icon_3_png.i: ui_img_white_bluetooth_icon_3_png.c.i
-.PHONY : ui_img_white_bluetooth_icon_3_png.i
-
-# target to preprocess a source file
-ui_img_white_bluetooth_icon_3_png.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.i
-.PHONY : ui_img_white_bluetooth_icon_3_png.c.i
-
-ui_img_white_bluetooth_icon_3_png.s: ui_img_white_bluetooth_icon_3_png.c.s
-.PHONY : ui_img_white_bluetooth_icon_3_png.s
-
-# target to generate assembly for a file
-ui_img_white_bluetooth_icon_3_png.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ui.dir\build.make CMakeFiles/ui.dir/ui_img_white_bluetooth_icon_3_png.c.s
-.PHONY : ui_img_white_bluetooth_icon_3_png.c.s
 
 ui_img_white_bluetooth_icon_4_png.obj: ui_img_white_bluetooth_icon_4_png.c.obj
 .PHONY : ui_img_white_bluetooth_icon_4_png.obj
@@ -485,12 +461,9 @@ help:
 	@echo ... ui_Screen3.obj
 	@echo ... ui_Screen3.i
 	@echo ... ui_Screen3.s
-	@echo ... ui_comp.obj
-	@echo ... ui_comp.i
-	@echo ... ui_comp.s
-	@echo ... ui_comp_bar1.obj
-	@echo ... ui_comp_bar1.i
-	@echo ... ui_comp_bar1.s
+	@echo ... ui_Screen4.obj
+	@echo ... ui_Screen4.i
+	@echo ... ui_Screen4.s
 	@echo ... ui_comp_hook.obj
 	@echo ... ui_comp_hook.i
 	@echo ... ui_comp_hook.s
@@ -503,15 +476,15 @@ help:
 	@echo ... ui_img_966378812.obj
 	@echo ... ui_img_966378812.i
 	@echo ... ui_img_966378812.s
-	@echo ... ui_img_white_battery_icon_3_png.obj
-	@echo ... ui_img_white_battery_icon_3_png.i
-	@echo ... ui_img_white_battery_icon_3_png.s
+	@echo ... ui_img_anvil_attached_image_2_png.obj
+	@echo ... ui_img_anvil_attached_image_2_png.i
+	@echo ... ui_img_anvil_attached_image_2_png.s
+	@echo ... ui_img_anvil_firing_image_2_png.obj
+	@echo ... ui_img_anvil_firing_image_2_png.i
+	@echo ... ui_img_anvil_firing_image_2_png.s
 	@echo ... ui_img_white_battery_icon_4_png.obj
 	@echo ... ui_img_white_battery_icon_4_png.i
 	@echo ... ui_img_white_battery_icon_4_png.s
-	@echo ... ui_img_white_bluetooth_icon_3_png.obj
-	@echo ... ui_img_white_bluetooth_icon_3_png.i
-	@echo ... ui_img_white_bluetooth_icon_3_png.s
 	@echo ... ui_img_white_bluetooth_icon_4_png.obj
 	@echo ... ui_img_white_bluetooth_icon_4_png.i
 	@echo ... ui_img_white_bluetooth_icon_4_png.s

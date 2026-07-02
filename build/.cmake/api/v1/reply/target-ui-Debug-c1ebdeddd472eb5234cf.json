@@ -25,7 +25,7 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 16,
+				"line" : 15,
 				"parent" : 0
 			}
 		]
@@ -59,8 +59,7 @@
 				9,
 				10,
 				11,
-				12,
-				13
+				12
 			]
 		}
 	],
@@ -90,25 +89,12 @@
 				9,
 				10,
 				11,
-				12,
-				13
+				12
 			]
 		}
 	],
 	"sources" : 
 	[
-		{
-			"backtrace" : 1,
-			"compileGroupIndex" : 0,
-			"path" : "ui_comp_bar1.c",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 1,
-			"compileGroupIndex" : 0,
-			"path" : "ui_comp.c",
-			"sourceGroupIndex" : 0
-		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
@@ -125,6 +111,12 @@
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
 			"path" : "ui_Screen3.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "ui_Screen4.c",
 			"sourceGroupIndex" : 0
 		},
 		{
@@ -154,13 +146,7 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "ui_img_white_bluetooth_icon_3_png.c",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 1,
-			"compileGroupIndex" : 0,
-			"path" : "ui_img_white_battery_icon_3_png.c",
+			"path" : "ui_img_white_bluetooth_icon_4_png.c",
 			"sourceGroupIndex" : 0
 		},
 		{
@@ -172,13 +158,19 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "ui_img_white_bluetooth_icon_4_png.c",
+			"path" : "ui_img_966378812.c",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "ui_img_966378812.c",
+			"path" : "ui_img_anvil_attached_image_2_png.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "ui_img_anvil_firing_image_2_png.c",
 			"sourceGroupIndex" : 0
 		}
 	],

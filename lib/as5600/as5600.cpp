@@ -42,13 +42,19 @@ AS5600_MagnetStatus_t AS5600_GetMagnetStatus(void)
     }
 
     uint8_t status = Wire.read();
-    Serial.printf("AS5600 STATUS = 0x%02X\n", status);
     Serial.printf(
-        "STATUS=0x%02X MD=%d ML=%d MH=%d\n",
+        "AS5600 STATUS=0x%02X MD=%d ML=%d MH=%d\n",
         status,
         (status & STATUS_MD) ? 1 : 0,
         (status & STATUS_ML) ? 1 : 0,
         (status & STATUS_MH) ? 1 : 0);
+    // Serial.printf("AS5600 STATUS = 0x%02X\n", status);
+    // Serial.printf(
+    //     "STATUS=0x%02X MD=%d ML=%d MH=%d\n",
+    //     status,
+    //     (status & STATUS_MD) ? 1 : 0,
+    //     (status & STATUS_ML) ? 1 : 0,
+    //     (status & STATUS_MH) ? 1 : 0);
 
     if (status & STATUS_MD)
     {

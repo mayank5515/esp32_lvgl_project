@@ -1,7 +1,8 @@
 #include <Arduino.h>
 #include <lvgl.h>
 #include <TFT_eSPI.h>
-#include "ui.h" // Import code layout map generated from SquareLine
+#include "generated/ui.h" // Import code layout map generated from SquareLine
+#include "ui_sequence.h"
 
 #include <Wire.h>
 #include "as5600.h"
@@ -98,6 +99,7 @@ void setup()
       LV_DISPLAY_RENDER_MODE_PARTIAL);
 
   ui_init();
+  ui_sequence_start();
 
   Serial.println("UI initialized");
 }
