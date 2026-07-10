@@ -1,4 +1,4 @@
 {
   "C_Cpp.errorSquiggles": "enabled",
-  "cmake.sourceDirectory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI"
+  "cmake.sourceDirectory": "C:/Users/PC/Documents/PlatformIO/Projects/esp32_jnj_board/lib/UI/generated"
 }
