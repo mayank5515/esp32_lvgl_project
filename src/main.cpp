@@ -2,7 +2,8 @@
 #include <lvgl.h>
 #include <TFT_eSPI.h>
 #include "generated/ui.h" // Import code layout map generated from SquareLine
-#include "ui_sequence.h"
+// #include "ui_sequence.h"
+#include "screen_sequence.h"
 
 #include <Wire.h>
 #include "as5600.h"
@@ -19,13 +20,14 @@
 #define I2C_SDA_PIN 21
 #define I2C_SCL_PIN 22
 
-#define LED_PIN 13
+// #define LED_PIN 13
 
 #define LED_PWM_CHANNEL 0
 #define LED_PWM_FREQ 5000
 #define LED_PWM_RESOLUTION 8 // 0-255 duty //2^8
 
-#define MOTOR_IN1_PIN 14
+// #define MOTOR_IN1_PIN 14
+#define MOTOR_IN1_PIN 13
 #define MOTOR_IN2_PIN 27
 
 #define MOTOR_FWD_CHANNEL 1
@@ -121,7 +123,7 @@ void MotorControlTask()
       }
       else
       {
-        Serial.println("Forward Full Speed");
+        // Serial.println("Forward Full Speed");
 
         stateTimer = now;
         motorState = FORWARD_RUN;
@@ -152,7 +154,7 @@ void MotorControlTask()
       }
       else
       {
-        Serial.println("Forward Stop");
+        // Serial.println("Forward Stop");
 
         stateTimer = now;
         motorState = PAUSE_BEFORE_REV;
@@ -186,7 +188,7 @@ void MotorControlTask()
       }
       else
       {
-        Serial.println("Reverse Full Speed");
+        // Serial.println("Reverse Full Speed");
 
         stateTimer = now;
         motorState = REVERSE_RUN;
@@ -217,7 +219,7 @@ void MotorControlTask()
       }
       else
       {
-        Serial.println("Reverse Stop");
+        // Serial.println("Reverse Stop");
 
         stateTimer = now;
         motorState = PAUSE_BEFORE_FWD;
@@ -247,19 +249,19 @@ void setup()
   Serial.printf("System Boot");
 
   // Configure PWM for LED brightness control
-  ledcSetup(
-      LED_PWM_CHANNEL,
-      LED_PWM_FREQ,
-      LED_PWM_RESOLUTION);
+  // ledcSetup(
+  //     LED_PWM_CHANNEL,
+  //     LED_PWM_FREQ,
+  //     LED_PWM_RESOLUTION);
 
-  ledcAttachPin(
-      LED_PIN,
-      LED_PWM_CHANNEL);
+  // ledcAttachPin(
+  //     LED_PIN,
+  //     LED_PWM_CHANNEL);
 
   // Start with LED OFF
-  ledcWrite(
-      LED_PWM_CHANNEL,
-      0);
+  // ledcWrite(
+  //     LED_PWM_CHANNEL,
+  //     0);
   ////////////////////////////////////////
   ledcSetup(
       MOTOR_FWD_CHANNEL,
@@ -328,8 +330,7 @@ void setup()
       LV_DISPLAY_RENDER_MODE_PARTIAL);
 
   ui_init();
-  ui_sequence_start();
-
+  screen_sequence_start();
   // Serial.println("UI initialized");
   Serial.printf("UI initialized\r\n\r\n");
 }
@@ -343,46 +344,46 @@ void loop()
 
   // updates PWM every 30ms // so brightness +=5 // 255/5 = 51 steps
   // millis -> time since esp32 booted in ms
-  if (millis() - pwmTimer >= 30)
-  {
-    pwmTimer = millis();
+  // if (millis() - pwmTimer >= 30)
+  // {
+  //   pwmTimer = millis();
 
-    // Start timing at beginning of ramp
-    if (brightness == 0)
-    {
-      rampStartTime = millis();
-      Serial.println("\n--- Starting PWM Ramp ---");
-    }
+  //   // Start timing at beginning of ramp
+  //   if (brightness == 0)
+  //   {
+  //     rampStartTime = millis();
+  //     // Serial.println("\n--- Starting PWM Ramp ---");
+  //   }
 
-    brightness += fadeAmount;
+  //   brightness += fadeAmount;
 
-    // Display current PWM duty and elapsed time
-    Serial.printf(
-        "[%6lu ms] Duty = %3d (%3d%%)\r\n",
-        millis(),
-        brightness,
-        map(brightness, 0, 255, 0, 100));
+  //   // Display current PWM duty and elapsed time
+  //   // Serial.printf(
+  //   //     "[%6lu ms] Duty = %3d (%3d%%)\r\n",
+  //   // millis(),
+  //   // brightness,
+  //   // map(brightness, 0, 255, 0, 100));
 
-    // Reached maximum duty
-    if (brightness >= 255)
-    {
-      Serial.printf(
-          "Reached 255 duty in %lu ms\r\n\r\n",
-          millis() - rampStartTime);
+  //   // Reached maximum duty
+  //   if (brightness >= 255)
+  //   {
+  //     // Serial.printf(
+  //     //     "Reached 255 duty in %lu ms\r\n\r\n",
+  //     // millis() - rampStartTime);
 
-      brightness = 255;
-      fadeAmount = -5;
-    }
+  //     brightness = 255;
+  //     fadeAmount = -5;
+  //   }
 
-    // Reached minimum duty
-    if (brightness <= 0)
-    {
-      brightness = 0;
-      fadeAmount = 5;
-    }
+  //   // Reached minimum duty
+  //   if (brightness <= 0)
+  //   {
+  //     brightness = 0;
+  //     fadeAmount = 5;
+  //   }
 
-    ledcWrite(LED_PWM_CHANNEL, brightness);
-  }
+  //   ledcWrite(LED_PWM_CHANNEL, brightness);
+  // }
 }
 
 /// OLDER CODE ///
