@@ -7,6 +7,8 @@
 // #include <Wire.h>
 // #include "as5600.h"
 
+// #define mS_Delay 5
+
 // #define SCREEN_WIDTH 128
 // #define SCREEN_HEIGHT 128
 
@@ -33,6 +35,23 @@
 // #define MOTOR_PWM_FREQ 5000
 // #define MOTOR_PWM_RESOLUTION 8 // 0-255 duty //2^8
 
+// #define FWD_STOP_BTN 25
+// #define REV_STOP_BTN 26
+
+// #define FWD_RAMP_UP_TIME 100
+// #define FWD_RAMP_DOWN_TIME 50
+// #define FWD_RUN_TIME 5000
+// #define RVS_RAMP_UP_TIME 100
+// #define RVS_RAMP_DOWN_TIME 50
+// #define RVS_RUN_TIME 5000
+
+// #define PAUSE_TIME 1000
+
+// // PAUSE_BEFORE_REV
+
+// volatile bool forwardStopRequest = false;
+// volatile bool reverseStopRequest = false;
+
 // enum MotorState
 // {
 //     FORWARD_RAMP_UP,
@@ -58,6 +77,9 @@
 
 // static uint32_t rampStartTime = 0;
 // static bool rampActive = false;
+
+// bool prevFwdBtn = HIGH;
+// bool prevRevBtn = HIGH;
 
 // /*
 // ======================================================
@@ -95,6 +117,35 @@
 //     lv_display_flush_ready(disp);
 // }
 
+// void checkButtons()
+// {
+//     bool fwdBtn = digitalRead(FWD_STOP_BTN);
+//     bool revBtn = digitalRead(REV_STOP_BTN);
+
+//     //--------------------------------------------------
+//     // Forward stop button pressed
+//     //--------------------------------------------------
+//     if ((prevFwdBtn == HIGH) && (fwdBtn == LOW))
+//     {
+//         forwardStopRequest = true;
+
+//         Serial.println("Forward Stop Request");
+//     }
+
+//     //--------------------------------------------------
+//     // Reverse stop button pressed
+//     //--------------------------------------------------
+//     if ((prevRevBtn == HIGH) && (revBtn == LOW))
+//     {
+//         reverseStopRequest = true;
+
+//         Serial.println("Reverse Stop Request");
+//     }
+
+//     prevFwdBtn = fwdBtn;
+//     prevRevBtn = revBtn;
+// }
+
 // /*Forward Ramp Up 1sec ->Forward Run 5sec -> Forward Ramp Down    1 sec -> Pause 1 sec -> Reverse Ramp Up 1 sec ->
 // Reverse Run 5sec -> Reverse Ramp Down 1sec -> Pause  1sec */
 // void MotorControlTask()
@@ -108,13 +159,13 @@
 //         digitalWrite(MOTOR_IN1_PIN, HIGH);
 //         digitalWrite(MOTOR_IN2_PIN, LOW);
 
-//         if (now - rampTimer >= 20) // every 20 ms increase duty
+//         if (now - rampTimer >= FWD_RAMP_UP_TIME) // every 2 ms increase duty//FWD_SOFT_START_TIME
 //         {
-//             rampTimer = now;
+//             // rampTimer = now;
 
 //             if (motorDuty < 255)
 //             {
-//                 motorDuty += 5; // increase duty by 5% , -> 0 5 10 15
+//                 motorDuty += ((255 * mS_Delay) / FWD_RAMP_UP_TIME); // increase duty by 5% , -> 0 5 10 15
 
 //                 ledcWrite(MOTOR_REV_CHANNEL, 0);
 //                 ledcWrite(MOTOR_FWD_CHANNEL, motorDuty);
@@ -129,23 +180,43 @@
 //         }
 //         break;
 
+//         //    case FORWARD_RUN:
+//         //
+//         //        if (now - stateTimer >= 5000) //5 secs later
+//         //        {
+//         //            motorState = FORWARD_RAMP_DOWN; //state changed
+//         //        }
+//         //        break;
 //     case FORWARD_RUN:
+//     {
+//         //          motorForwardPWM(PWM_MAX);
 
-//         if (now - stateTimer >= 5000) // 5 secs later
+//         if (forwardStopRequest)
 //         {
-//             motorState = FORWARD_RAMP_DOWN; // state changed
+//             forwardStopRequest = false;
+
+//             motorState = FORWARD_RAMP_DOWN;
+//             stateStartTime = millis();
+
+//             Serial.println("FORWARD_RAMP_DOWN triggered by GPIO25");
 //         }
-//         break;
+//         else if (elapsed >= FWD_RUN_TIME)
+//         {
+//             motorState = FORWARD_RAMP_DOWN;
+//             stateStartTime = millis();
+//         }
+//     }
+//     break;
 
 //     case FORWARD_RAMP_DOWN:
 
-//         if (now - rampTimer >= 20) // every 20ms decelerate
+//         if (now - rampTimer >= FWD_RAMP_DOWN_TIME) // every 20ms decelerate
 //         {
 //             rampTimer = now;
 
 //             if (motorDuty > 0)
 //             {
-//                 motorDuty -= 5;
+//                 motorDuty -= ((255 * mS_Delay) / FWD_RAMP_DOWN_TIME);
 
 //                 ledcWrite(MOTOR_REV_CHANNEL, 0);
 //                 ledcWrite(MOTOR_FWD_CHANNEL, motorDuty);
@@ -162,7 +233,7 @@
 
 //     case PAUSE_BEFORE_REV:
 
-//         if (now - stateTimer >= 1000) // 1sec pause
+//         if (now - stateTimer >= PAUSE_TIME) // 1sec pause
 //         {
 //             motorState = REVERSE_RAMP_UP;
 //         }
@@ -173,13 +244,13 @@
 //         digitalWrite(MOTOR_IN1_PIN, LOW);
 //         digitalWrite(MOTOR_IN2_PIN, HIGH);
 
-//         if (now - rampTimer >= 20) // every 20ms ramp up in reverse
+//         if (now - rampTimer >= RVS_RAMP_UP_TIME) // every 20ms ramp up in reverse
 //         {
 //             rampTimer = now;
 
 //             if (motorDuty < 255)
 //             {
-//                 motorDuty += 5;
+//                 motorDuty += ((255 * mS_Delay) / RVS_RAMP_UP_TIME);
 
 //                 ledcWrite(MOTOR_REV_CHANNEL, motorDuty);
 //                 ledcWrite(MOTOR_FWD_CHANNEL, 0);
@@ -194,23 +265,43 @@
 //         }
 //         break;
 
+//         //    case REVERSE_RUN:
+//         //
+//         //        if (now - stateTimer >= 5000) //after 5 sec
+//         //        {
+//         //            motorState = REVERSE_RAMP_DOWN;
+//         //        }
+//         //        break;
 //     case REVERSE_RUN:
+//     {
+//         //          motorReversePWM(PWM_MAX);
 
-//         if (now - stateTimer >= 5000) // after 5 sec
+//         if (reverseStopRequest)
+//         {
+//             reverseStopRequest = false;
+
+//             motorState = REVERSE_RAMP_DOWN;
+//             stateStartTime = millis();
+
+//             Serial.println("REVERSE_RAMP_DOWN triggered by GPIO26");
+//         }
+//         else if (elapsed >= RVS_RUN_TIME)
 //         {
 //             motorState = REVERSE_RAMP_DOWN;
+//             stateStartTime = millis();
 //         }
-//         break;
+//     }
+//     break;
 
 //     case REVERSE_RAMP_DOWN:
 
-//         if (now - rampTimer >= 20)
+//         if (now - rampTimer >= RVS_RAMP_DOWN_TIME)
 //         {
 //             rampTimer = now;
 
 //             if (motorDuty > 0)
 //             {
-//                 motorDuty -= 5;
+//                 motorDuty -= ((255 * mS_Delay) / RVS_RAMP_DOWN_TIME);
 
 //                 ledcWrite(MOTOR_REV_CHANNEL, motorDuty);
 //                 ledcWrite(MOTOR_FWD_CHANNEL, 0);
@@ -227,7 +318,7 @@
 
 //     case PAUSE_BEFORE_FWD:
 
-//         if (now - stateTimer >= 1000)
+//         if (now - stateTimer >= PAUSE_TIME)
 //         {
 //             motorState = FORWARD_RAMP_UP;
 //         }
@@ -261,23 +352,13 @@
 //         LED_PWM_CHANNEL,
 //         0);
 //     ////////////////////////////////////////
-//     ledcSetup(
-//         MOTOR_FWD_CHANNEL,
-//         MOTOR_PWM_FREQ,
-//         MOTOR_PWM_RESOLUTION);
+//     ledcSetup(MOTOR_FWD_CHANNEL, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
 
-//     ledcSetup(
-//         MOTOR_REV_CHANNEL,
-//         MOTOR_PWM_FREQ,
-//         MOTOR_PWM_RESOLUTION);
+//     ledcSetup(MOTOR_REV_CHANNEL, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
 
-//     ledcAttachPin(
-//         MOTOR_IN1_PIN,
-//         MOTOR_FWD_CHANNEL);
+//     ledcAttachPin(MOTOR_IN1_PIN, MOTOR_FWD_CHANNEL);
 
-//     ledcAttachPin(
-//         MOTOR_IN2_PIN,
-//         MOTOR_REV_CHANNEL);
+//     ledcAttachPin(MOTOR_IN2_PIN, MOTOR_REV_CHANNEL);
 
 //     ledcWrite(MOTOR_FWD_CHANNEL, 0);
 //     ledcWrite(MOTOR_REV_CHANNEL, 0);
@@ -290,6 +371,11 @@
 //     Wire.begin(
 //         I2C_SDA_PIN,
 //         I2C_SCL_PIN);
+
+//     //  Pressed = LOW
+//     //  Released = HIGH
+//     pinMode(FWD_STOP_BTN, INPUT_PULLUP);
+//     pinMode(REV_STOP_BTN, INPUT_PULLUP);
 
 //     if (AS5600_Init())
 //     {
@@ -336,9 +422,10 @@
 
 // void loop()
 // {
-//     lv_timer_handler(); // Updates display arrays and processes dynamic events asynchronously // "UI Scheduler"
-//     lv_tick_inc(5);     // ✅ THIS WAS MISSING //LVGL Tick counter , how much time has passed since timer_handler first scheduled
-//     delay(5);           // helps lvgl time synchronized with real time that
+//     lv_timer_handler();    // Updates display arrays and processes dynamic events asynchronously // "UI Scheduler"
+//     lv_tick_inc(mS_Delay); // ✅ THIS WAS MISSING //LVGL Tick counter , how much time has passed since timer_handler first scheduled
+//     delay(mS_Delay);       // helps lvgl time synchronized with real time that
+//     checkButtons();
 //     MotorControlTask(); // gets called every 5ms
 
 //     // updates PWM every 30ms // so brightness +=5 // 255/5 = 51 steps

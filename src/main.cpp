@@ -26,8 +26,7 @@
 #define LED_PWM_FREQ 5000
 #define LED_PWM_RESOLUTION 8 // 0-255 duty //2^8
 
-// #define MOTOR_IN1_PIN 14
-#define MOTOR_IN1_PIN 13
+#define MOTOR_IN1_PIN 14
 #define MOTOR_IN2_PIN 27
 
 #define MOTOR_FWD_CHANNEL 1
