@@ -36,7 +36,8 @@ extern "C"
      */
 
 #define MARKER_START_Y (-17)
-#define MARKER_END_Y 38
+// #define MARKER_END_Y 38
+#define MARKER_END_Y 56
 
     /* Reading values */
 
@@ -48,22 +49,7 @@ extern "C"
 
     /**
      * @brief Starts complete demo sequence.
-     *
-     * Screen2
-     *   ↓
-     * wait
-     *   ↓
-     * Screen3
-     *   ↓
-     * wait
-     *   ↓
-     * Screen2
-     *   ↓
-     * Marker animation
-     *   ↓
-     * Lock icon
-     *   ↓
-     * Screen4
+     * Screen2 → wait → Screen3 → wait → Screen2 → Marker animation → Lock icon → Screen4
      */
     void screen_sequence_start(void);
 
@@ -88,6 +74,10 @@ extern "C"
     /* Marker */
 
     void screen_sequence_start_marker_animation(void);
+
+    void screen_sequence_update_position(float positionMM);
+
+    bool screen_sequence_is_sensor_tracking_enabled(void);
 
 #ifdef __cplusplus
 }

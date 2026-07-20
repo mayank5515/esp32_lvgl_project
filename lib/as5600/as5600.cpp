@@ -13,6 +13,9 @@
 #define RAW_ANGLE_H 0x0C
 #define RAW_ANGLE_L 0x0D
 
+
+static uint32_t printTimer=0;
+
 bool AS5600_Init(void)
 {
     Wire.beginTransmission(AS5600_ADDR);
@@ -168,14 +171,14 @@ float AS5600_ReadAngleDegrees(void)
 
     // ---------- NEAT PRINT ----------
     Serial.println("----- AS5600 READING -----");
-
-    // ✅ RAW + ANGLE in one line
-    Serial.printf("RAW=%u | ANGLE=%.2f deg\n", raw, angle);
-
-    Serial.println("---- Position Calculation ----");
-    Serial.printf("OLD (no offset)  : %.3f mm\n", position_old_mm);
-    Serial.printf("NEW (25deg corr) : %.3f mm\n", position_new_mm);
-    Serial.println("------------------------------\n");
+    if(millis()-printTimer>=500){
+        // ✅ RAW + ANGLE in one line
+        Serial.printf("RAW=%u | ANGLE=%.2f deg\n", raw, angle);
+        Serial.println("---- Position Calculation ----");
+        Serial.printf("OLD (no offset)  : %.3f mm\n", position_old_mm);
+        Serial.printf("NEW (25deg corr) : %.3f mm\n", position_new_mm);
+        Serial.println("------------------------------\n");
+    }
 
     return angle;
 }

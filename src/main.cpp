@@ -35,6 +35,7 @@ PAUSE_BEFORE_FWD
 #include "generated/ui.h" // Import code layout map generated from SquareLine
 // #include "ui_sequence.h"
 #include "screen_sequence.h"
+#include "sensor.h"
  
 #include <Wire.h>
 #include "as5600.h"
@@ -101,6 +102,8 @@ uint32_t stateTimer = 0;
 bool prevFwdBtn = HIGH;
 bool prevRevBtn = HIGH;
  
+
+static uint32_t sensorUpdateTimer = 0;
 /*
 ======================================================
 Display (MDT0154C3IX-SPI)
@@ -173,7 +176,7 @@ void checkButtons()
   if ((prevFwdBtn == HIGH) && (fwdBtn == LOW))
   {
     forwardStopRequest = true;
-    Serial.println("Forward Stop Request");
+    // Serial.println("Forward Stop Request");
   }
  
   //--------------------------------------------------
@@ -183,7 +186,7 @@ void checkButtons()
   {
     reverseStopRequest = true;
  
-    Serial.println("Reverse Stop Request");
+    // Serial.println("Reverse Stop Request");
   }
  
   prevFwdBtn = fwdBtn;
@@ -223,16 +226,16 @@ void MotorControlTask()
           if(motorDuty>255) motorDuty=255;
           ledcWrite(MOTOR_REV_CHANNEL, 0);
           ledcWrite(MOTOR_FWD_CHANNEL, motorDuty);
-           Serial.printf(
-              "[%8lu ms] FORWARD_RAMP_UP Duty=%3d (%3d%%)\r\n",
-              now,
-              motorDuty,
-              map(motorDuty, 0, 255, 0, 100));
+          //  Serial.printf(
+          //     "[%8lu ms] FORWARD_RAMP_UP Duty=%3d (%3d%%)\r\n",
+          //     now,
+          //     motorDuty,
+          //     map(motorDuty, 0, 255, 0, 100));
         }
         else
         {
  
-          Serial.println("Forward Full Speed");
+          // Serial.println("Forward Full Speed");
           stateTimer = millis();
  
           motorState = FORWARD_RUN;
@@ -253,7 +256,7 @@ void MotorControlTask()
       else if (now - stateTimer >= FWD_RUN_TIME)
       {
         // motorState = FORWARD_RAMP_DOWN;
-          Serial.println("PAUSE_BEFORE_REV triggered after 7 secs");
+          // Serial.println("PAUSE_BEFORE_REV triggered after 7 secs");
         motorState = PAUSE_BEFORE_REV; //just move here
         stateTimer = millis();
       }
@@ -271,11 +274,11 @@ void MotorControlTask()
           ledcWrite(MOTOR_REV_CHANNEL, 0);
           ledcWrite(MOTOR_FWD_CHANNEL, motorDuty);
                      
-          Serial.printf(
-                "[%8lu ms] FORWARD_RAMP_DOWN Duty=%3d (%3d%%)\r\n",
-                now,
-                motorDuty,
-                map(motorDuty, 0, 255, 0, 100));
+          // Serial.printf(
+          //       "[%8lu ms] FORWARD_RAMP_DOWN Duty=%3d (%3d%%)\r\n",
+          //       now,
+          //       motorDuty,
+          //       map(motorDuty, 0, 255, 0, 100));
         }
         else
         {
@@ -292,7 +295,7 @@ void MotorControlTask()
       {
         motorState = REVERSE_RAMP_UP;
         stateTimer = millis();
-        Serial.println("PAUSE_BEFORE_REV");
+        // Serial.println("PAUSE_BEFORE_REV");
         motorDuty=0;
       }
       ledcWrite(MOTOR_REV_CHANNEL, 0);
@@ -311,15 +314,15 @@ void MotorControlTask()
           if(motorDuty>255) motorDuty=255;
           ledcWrite(MOTOR_REV_CHANNEL, motorDuty);
           ledcWrite(MOTOR_FWD_CHANNEL, 0);
-               Serial.printf(
-              "[%8lu ms] REVERSE_RAMP_UP Duty=%3d (%3d%%)\r\n",
-              now,
-              motorDuty,
-              map(motorDuty, 0, 255, 0, 100));
+              //  Serial.printf(
+              // "[%8lu ms] REVERSE_RAMP_UP Duty=%3d (%3d%%)\r\n",
+              // now,
+              // motorDuty,
+              // map(motorDuty, 0, 255, 0, 100));
         }
         else
         {
-          Serial.println("Reverse Full Speed");
+          // Serial.println("Reverse Full Speed");
           stateTimer = millis();
           motorState = REVERSE_RUN;
         }
@@ -333,14 +336,14 @@ void MotorControlTask()
       {
         reverseStopRequest = false;
         // motorState = REVERSE_RAMP_DOWN;
-        Serial.println("PAUSE_BEFORE_FWD triggered  by GPIO27 / D27 ");
+        // Serial.println("PAUSE_BEFORE_FWD triggered  by GPIO27 / D27 ");
         motorState = PAUSE_BEFORE_FWD; //just move here
         stateTimer = millis();
  
       }
       else if (now - stateTimer >= RVS_RUN_TIME)
       {
-          Serial.println("PAUSE_BEFORE_FWD triggered after 7 secs ");
+          // Serial.println("PAUSE_BEFORE_FWD triggered after 7 secs ");
         // motorState = REVERSE_RAMP_DOWN;
         motorState = PAUSE_BEFORE_FWD; //just move here
         stateTimer = millis();
@@ -358,15 +361,15 @@ void MotorControlTask()
           if(motorDuty<0) motorDuty=0;
           ledcWrite(MOTOR_REV_CHANNEL, motorDuty);
           ledcWrite(MOTOR_FWD_CHANNEL, 0);
-              Serial.printf(
-              "[%8lu ms] REVERSE_RAMP_DOWN Duty=%3d (%3d%%)\r\n",
-              now,
-              motorDuty,
-              map(motorDuty, 0, 255, 0, 100));
+              // Serial.printf(
+              // "[%8lu ms] REVERSE_RAMP_DOWN Duty=%3d (%3d%%)\r\n",
+              // now,
+              // motorDuty,
+              // map(motorDuty, 0, 255, 0, 100));
         }
         else
         {
-          Serial.println("Reverse Stop");
+          // Serial.println("Reverse Stop");
           stateTimer = millis();
           motorState = PAUSE_BEFORE_FWD;
         }
@@ -378,7 +381,7 @@ void MotorControlTask()
       if (now - stateTimer >= PAUSE_TIME)
       {
         motorState = FORWARD_RAMP_UP;
-        Serial.println("PAUSE_BEFORE_FWD");
+        // Serial.println("PAUSE_BEFORE_FWD");
         stateTimer = millis();
         motorDuty=0;
       }
@@ -489,6 +492,17 @@ void loop()
   lv_tick_inc(mS_Delay);     // ✅ THIS WAS MISSING //LVGL Tick counter , how much time has passed since timer_handler first scheduled
   lv_timer_handler(); // Updates display arrays and processes dynamic events asynchronously // "UI Scheduler"
   delay(mS_Delay);           // helps lvgl time synchronized with real time that
+  
+   if (screen_sequence_is_sensor_tracking_enabled())
+    {
+        if (millis() - sensorUpdateTimer >= 150)
+        {
+            sensorUpdateTimer = millis();
+
+            screen_sequence_update_position(
+                Sensor_GetPositionMM());
+        }
+    }
   checkButtons();
   MotorControlTask();
  
