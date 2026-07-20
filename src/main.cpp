@@ -49,8 +49,13 @@ PAUSE_BEFORE_FWD
 #define TFT_DC_PIN 2
 #define TFT_RST_PIN 4
 
+/* HALL EFFECT SENSOR */
 #define I2C_SDA_PIN 21
 #define I2C_SCL_PIN 22
+
+#define ANVIL_BUTTON_PIN 32
+#define LOCK_BUTTON_PIN 33
+#define FIRE_BUTTON_PIN 13
 
 #define MOTOR_IN1_PIN 14
 #define MOTOR_IN2_PIN 27
@@ -75,6 +80,10 @@ PAUSE_BEFORE_FWD
 // Set by button press events and consumed by motor state machine
 volatile bool forwardStopRequest = false;
 volatile bool reverseStopRequest = false;
+
+bool prevAnvilButton = HIGH;
+bool prevLockButton = HIGH;
+bool prevFireButton = HIGH;
 
 enum MotorState
 {
@@ -388,6 +397,32 @@ void MotorControlTask()
   }
 }
 
+void checkUIButtons()
+{
+  bool anvilBtn = digitalRead(ANVIL_BUTTON_PIN);
+  bool lockBtn = digitalRead(LOCK_BUTTON_PIN);
+  bool fireBtn = digitalRead(FIRE_BUTTON_PIN);
+
+  if (prevAnvilButton == HIGH && anvilBtn == LOW)
+  {
+    screen_sequence_show_anvil_popup();
+  }
+
+  if (prevLockButton == HIGH && lockBtn == LOW)
+  {
+    screen_sequence_lock_position();
+  }
+
+  if (prevFireButton == HIGH && fireBtn == LOW)
+  {
+    screen_sequence_show_firing_complete();
+  }
+
+  prevAnvilButton = anvilBtn;
+  prevLockButton = lockBtn;
+  prevFireButton = fireBtn;
+}
+
 /******************************************************************************
  * @brief System initialization.
  *
@@ -408,6 +443,10 @@ void setup()
   Serial.begin(115200);
 
   Serial.printf("System Boot");
+
+  pinMode(ANVIL_BUTTON_PIN, INPUT_PULLUP);
+  pinMode(LOCK_BUTTON_PIN, INPUT_PULLUP);
+  pinMode(FIRE_BUTTON_PIN, INPUT_PULLUP);
 
   pinMode(MOTOR_IN1_PIN, OUTPUT);
   pinMode(MOTOR_IN2_PIN, OUTPUT);
@@ -501,5 +540,6 @@ void loop()
     }
   }
   checkButtons();
+  checkUIButtons();
   MotorControlTask();
 }

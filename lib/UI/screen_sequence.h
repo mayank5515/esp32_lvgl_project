@@ -65,15 +65,13 @@ extern "C"
      */
     void screen_sequence_reset(void);
 
-    /* Screen loading */
+    void screen_sequence_show_anvil_popup(void);
 
-    void screen_sequence_show_screen2(void);
-    void screen_sequence_show_screen3(void);
-    void screen_sequence_show_screen4(void);
+    void screen_sequence_lock_position(void);
 
-    /* Marker */
+    void screen_sequence_show_firing_complete(void);
 
-    void screen_sequence_start_marker_animation(void);
+    bool screen_sequence_is_locked(void);
 
     void screen_sequence_update_position(float positionMM);
 
