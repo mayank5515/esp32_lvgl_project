@@ -27,7 +27,7 @@ static lv_timer_t *returnTimer = NULL;
 
 static lv_anim_t markerAnim;
 /*-------------------- Marker Positions --------------------*/
-
+static float displayedPositionMM = 10.0f;
 /*--------------------- Loading Squares --------------------*/
 
 static uint8_t currentSquare = 0;
@@ -192,79 +192,6 @@ static void start_boot_animation(void)
  *                      MARKER UPDATE HELPER
  *============================================================================*/
 
-// static void update_marker(float progress)
-// {
-//     lv_coord_t y;
-//     float markerReading;
-//     uint16_t sensorReading;
-
-//     /* Clamp progress */
-//     if (progress < 0.0f)
-//         progress = 0.0f;
-
-//     if (progress > 1.0f)
-//         progress = 1.0f;
-
-//     /*-------------------------------------------------------
-//      * Marker Position
-//      *------------------------------------------------------*/
-
-//     y = MARKER_START_Y +
-//         (lv_coord_t)((MARKER_END_Y - MARKER_START_Y) * progress);
-
-//     lv_obj_set_y(ui_markerPointer, y);
-
-//     /*-------------------------------------------------------
-//      * Piston Head Position
-//      *
-//      * Open (-32) -> Closed (-10)
-//      *------------------------------------------------------*/
-
-//     lv_coord_t pistonY =
-//         PISTON_HEAD_START_Y +
-//         (lv_coord_t)((PISTON_HEAD_END_Y - PISTON_HEAD_START_Y) * progress);
-
-//     lv_obj_set_y(ui_pistonHead, pistonY);
-
-//     /*-------------------------------------------------------
-//      * Marker Reading
-//      *
-//      * 3.0 -> 1.5
-//      *------------------------------------------------------*/
-
-//     markerReading =
-//         MARKER_START_VALUE -
-//         progress *
-//             (MARKER_START_VALUE - MARKER_END_VALUE);
-
-//     snprintf(markerText,
-//              sizeof(markerText),
-//              "%.1f",
-//              markerReading);
-
-//     lv_label_set_text(
-//         ui_markerReadingVal,
-//         markerText);
-
-//     /*-------------------------------------------------------
-//      * Top Left Reading
-//      *
-//      * 0 -> 15
-//      *------------------------------------------------------*/
-
-//     sensorReading =
-//         (uint16_t)(progress * 15.0f);
-
-//     snprintf(sensorText,
-//              sizeof(sensorText),
-//              "%u",
-//              sensorReading);
-
-//     lv_label_set_text(
-//         ui_leftTopSensorReadingValue,
-//         sensorText);
-// }
-
 static void update_ui_from_position(float positionMM)
 {
     float progress;
@@ -275,10 +202,10 @@ static void update_ui_from_position(float positionMM)
       Clamp position
     ------------------------------*/
 
-    if(positionMM < 0.0f)
+    if (positionMM < 0.0f)
         positionMM = 0.0f;
 
-    if(positionMM > 10.0f)
+    if (positionMM > 10.0f)
         positionMM = 10.0f;
 
     /*-----------------------------
@@ -298,7 +225,7 @@ static void update_ui_from_position(float positionMM)
     markerY =
         MARKER_START_Y +
         progress *
-        (MARKER_END_Y - MARKER_START_Y);
+            (MARKER_END_Y - MARKER_START_Y);
 
     lv_obj_set_y(
         ui_markerPointer,
@@ -311,8 +238,8 @@ static void update_ui_from_position(float positionMM)
     pistonY =
         PISTON_HEAD_START_Y +
         progress *
-        (PISTON_HEAD_END_Y -
-         PISTON_HEAD_START_Y);
+            (PISTON_HEAD_END_Y -
+             PISTON_HEAD_START_Y);
 
     lv_obj_set_y(
         ui_pistonHead,
@@ -345,7 +272,6 @@ static void update_ui_from_position(float positionMM)
     //     sensorText);
 }
 
-
 /*==============================================================================
  *                      MARKER ANIMATION
  *============================================================================*/
@@ -362,7 +288,6 @@ static void marker_anim_exec_cb(void *obj, int32_t value)
 
     // HACK update_marker(progress);
     update_ui_from_position(progress);
-
 }
 
 /*
@@ -394,8 +319,8 @@ void screen_sequence_start_marker_animation(void)
 {
 
     /* Reset labels */
-    //HACK update_marker(0.0f); // moves the marker back
-    update_ui_from_position(0.0f);
+    // HACK update_marker(0.0f); // moves the marker back
+    update_ui_from_position(10.0f);
 
     lv_obj_add_flag(
         ui_lockIcon,
@@ -482,7 +407,6 @@ static void screen2_timer_cb(lv_timer_t *timer)
 //     sensorTrackingEnabled=true;
 // }
 
-
 static void screen3_timer_cb(lv_timer_t *timer)
 {
     LV_UNUSED(timer);
@@ -498,7 +422,7 @@ static void screen3_timer_cb(lv_timer_t *timer)
         LOCK_DELAY_MS,
         NULL);
 
-    lv_timer_set_repeat_count(lockTimer,1);
+    lv_timer_set_repeat_count(lockTimer, 1);
 }
 
 /*==============================================================================
@@ -535,14 +459,14 @@ static void screen4_timer_cb(lv_timer_t *timer)
 
     screen4Timer = NULL;
     lv_screen_load(ui_Screen4);
-    
+
     returnTimer =
         lv_timer_create(
             return_to_screen2_cb,
             2000,
             NULL);
 
-    lv_timer_set_repeat_count(returnTimer,1);
+    lv_timer_set_repeat_count(returnTimer, 1);
 }
 
 static void return_to_screen2_cb(lv_timer_t *timer)
@@ -551,7 +475,7 @@ static void return_to_screen2_cb(lv_timer_t *timer)
 
     returnTimer = NULL;
     /* hide lock icon */
-     lv_obj_add_flag(
+    lv_obj_add_flag(
         ui_lockIcon,
         LV_OBJ_FLAG_HIDDEN);
 
@@ -580,7 +504,7 @@ bool screen_sequence_is_sensor_tracking_enabled(void)
  *============================================================================*/
 static void reset_marker(void)
 {
-    //HACK update_marker(0.0f);
+    // HACK update_marker(0.0f);
     update_ui_from_position(10.0f);
 
     lv_obj_set_y(
@@ -597,7 +521,10 @@ static void reset_marker(void)
 
 void screen_sequence_update_position(float positionMM)
 {
-    update_ui_from_position(positionMM);
+    // NOTE: THIS IS DONE TO SMOOTHEN OUT MARKER MOVEMENT ON THE SCREEN
+    // WE HAVE CREATED A LOW PASS FILTER
+    displayedPositionMM += (positionMM - displayedPositionMM) * 0.20f;
+    update_ui_from_position(displayedPositionMM);
 }
 
 void screen_sequence_start(void)
