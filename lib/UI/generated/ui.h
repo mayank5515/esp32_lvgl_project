@@ -33,6 +33,7 @@ extern "C" {
 #include "ui_Screen2.h"
 #include "ui_Screen3.h"
 #include "ui_Screen4.h"
+#include "ui_Screen5.h"
 
 ///////////////////// VARIABLES ////////////////////
 
@@ -52,6 +53,7 @@ LV_IMG_DECLARE(ui_img_piston_head_refined_3_png);    // assets/piston_head_refin
 LV_IMG_DECLARE(ui_img_piston_bottom_refined_2_png);    // assets/piston_bottom_refined_2.png
 LV_IMG_DECLARE(ui_img_anvil_attached_image_2_png);    // assets/anvil_attached_image_2.png
 LV_IMG_DECLARE(ui_img_anvil_firing_image_2_png);    // assets/anvil_firing_image_2.png
+LV_IMG_DECLARE(ui_img_firing_in_progress_1_png);    // assets/firing_in_progress_1.png
 
 // UI INIT
 void ui_init(void);

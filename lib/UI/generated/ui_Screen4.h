@@ -18,10 +18,11 @@ extern lv_obj_t * ui_StatusContainer2;
 extern lv_obj_t * ui_bleIconDisconnected2;
 extern lv_obj_t * ui_bleIconConnected2;
 extern lv_obj_t * ui_firingCompleteLabel;
-extern lv_obj_t * ui_Image18;
+extern lv_obj_t * ui_firingCompleteImg;
 // CUSTOM VARIABLES
 extern lv_obj_t * uic_Screen4;
 extern lv_obj_t * uic_firingCompleteLabel;
+extern lv_obj_t * uic_firingCompleteImg;
 
 #ifdef __cplusplus
 } /*extern "C"*/

@@ -5,6 +5,7 @@
 
 #include "ui.h"
 
+lv_obj_t * uic_firingCompleteImg;
 lv_obj_t * uic_firingCompleteLabel;
 lv_obj_t * uic_Screen4;
 lv_obj_t * ui_Screen4 = NULL;
@@ -12,7 +13,7 @@ lv_obj_t * ui_StatusContainer2 = NULL;
 lv_obj_t * ui_bleIconDisconnected2 = NULL;
 lv_obj_t * ui_bleIconConnected2 = NULL;
 lv_obj_t * ui_firingCompleteLabel = NULL;
-lv_obj_t * ui_Image18 = NULL;
+lv_obj_t * ui_firingCompleteImg = NULL;
 // event funtions
 
 // build funtions
@@ -69,18 +70,19 @@ void ui_Screen4_screen_init(void)
     lv_obj_set_style_text_opa(ui_firingCompleteLabel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_firingCompleteLabel, &lv_font_montserrat_8, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    ui_Image18 = lv_image_create(ui_Screen4);
-    lv_image_set_src(ui_Image18, &ui_img_anvil_firing_image_2_png);
-    lv_obj_set_width(ui_Image18, LV_SIZE_CONTENT);   /// 75
-    lv_obj_set_height(ui_Image18, LV_SIZE_CONTENT);    /// 73
-    lv_obj_set_x(ui_Image18, 1);
-    lv_obj_set_y(ui_Image18, -2);
-    lv_obj_set_align(ui_Image18, LV_ALIGN_CENTER);
-    lv_obj_add_flag(ui_Image18, LV_OBJ_FLAG_CLICKABLE);     /// Flags
-    lv_obj_remove_flag(ui_Image18, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    ui_firingCompleteImg = lv_image_create(ui_Screen4);
+    lv_image_set_src(ui_firingCompleteImg, &ui_img_anvil_firing_image_2_png);
+    lv_obj_set_width(ui_firingCompleteImg, LV_SIZE_CONTENT);   /// 75
+    lv_obj_set_height(ui_firingCompleteImg, LV_SIZE_CONTENT);    /// 73
+    lv_obj_set_x(ui_firingCompleteImg, 1);
+    lv_obj_set_y(ui_firingCompleteImg, -2);
+    lv_obj_set_align(ui_firingCompleteImg, LV_ALIGN_CENTER);
+    lv_obj_add_flag(ui_firingCompleteImg, LV_OBJ_FLAG_CLICKABLE);     /// Flags
+    lv_obj_remove_flag(ui_firingCompleteImg, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
 
     uic_Screen4 = ui_Screen4;
     uic_firingCompleteLabel = ui_firingCompleteLabel;
+    uic_firingCompleteImg = ui_firingCompleteImg;
 
 }
 
@@ -96,6 +98,7 @@ void ui_Screen4_screen_destroy(void)
     ui_bleIconConnected2 = NULL;
     uic_firingCompleteLabel = NULL;
     ui_firingCompleteLabel = NULL;
-    ui_Image18 = NULL;
+    uic_firingCompleteImg = NULL;
+    ui_firingCompleteImg = NULL;
 
 }
