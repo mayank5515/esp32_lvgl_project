@@ -1,26 +1,7 @@
 /******************************************************************************
  * File: screen_sequence.c
- *
  * Handles complete UI demo sequence.
- *
- * Screen1 (Boot)
- *      ↓
- * Loading Squares Animation
- *      ↓
- * Screen2
- *      ↓
- * Screen3
- *      ↓
- * Screen2
- *      ↓
- * Marker Animation
- *      ↓
- * Wait
- *      ↓
- * Lock Icon
- *      ↓
- * Screen4
- *
+ * Screen1 (Boot) → Screen2 → wait → Screen3 → wait → Screen2 → Marker animation → Lock icon → Screen4
  ******************************************************************************/
 
 #include "screen_sequence.h"
@@ -37,21 +18,20 @@
 /*------------------------- Timers -------------------------*/
 
 static lv_timer_t *bootTimer = NULL;
-static lv_timer_t *screenTimer = NULL;
-static lv_timer_t *lockTimer = NULL;
-static lv_timer_t *screen4Timer = NULL;
-
-/*---------------------- Marker Animation ------------------*/
-
-static lv_anim_t markerAnim;
 /*-------------------- Marker Positions --------------------*/
-
+static float displayedPositionMM = 10.0f;
 /*--------------------- Loading Squares --------------------*/
 
 static uint8_t currentSquare = 0;
 static lv_obj_t *loadingSquares[5];
 
-/*---------------------- Marker Values ---------------------*/
+static bool sensorTrackingEnabled = false;
+
+static bool positionLocked = false;
+static bool anvilPopupActive = false;
+
+static lv_timer_t *anvilPopupTimer = NULL;
+static lv_timer_t *firingPopupTimer = NULL;
 
 /*---------------------- Text Buffers ----------------------*/
 
@@ -70,19 +50,9 @@ static void update_loading_squares(uint8_t squareIndex);
 
 /* Screen Flow */
 
-static void screen2_timer_cb(lv_timer_t *timer);
-static void screen3_timer_cb(lv_timer_t *timer);
-static void lock_timer_cb(lv_timer_t *timer);
-static void screen4_timer_cb(lv_timer_t *timer);
-
-/* Marker Animation */
-
-static void marker_anim_exec_cb(void *obj, int32_t y);
-static void marker_anim_ready_cb(lv_anim_t *anim);
-
 /* Helpers */
 
-static void update_marker(float progress);
+// static void update_marker(float progress);
 static void reset_marker(void);
 
 /*==============================================================================
@@ -99,7 +69,6 @@ static void update_loading_squares(uint8_t squareIndex)
 
 /*
  * Boot animation timer.
- *
  * Called every 800ms.
  */
 static void boot_timer_cb(lv_timer_t *timer)
@@ -136,12 +105,16 @@ static void boot_finish_cb(lv_timer_t *timer)
 
     lv_screen_load(ui_Screen2);
 
-    screenTimer = lv_timer_create(
-        screen2_timer_cb,
-        SCREEN2_INITIAL_WAIT_MS,
-        NULL);
-
-    lv_timer_set_repeat_count(screenTimer, 1);
+    reset_marker();
+<<<<<<< HEAD
+<<<<<<< HEAD
+    // boot screen finished now display screen 2 with sensorTracking
+=======
+>>>>>>> 6bfb465 (NOT DONE , CREATED NEW LOGIC FOR BUTTON DRIVEN SCREEN flow)
+=======
+    // boot screen finished now display screen 2 with sensorTracking
+>>>>>>> e160255 (rebase this shit)
+    sensorTrackingEnabled = true;
 }
 /*==============================================================================
  *                      START BOOT ANIMATION
@@ -205,252 +178,193 @@ static void start_boot_animation(void)
         5);
 }
 
+static void anvil_popup_timer_cb(lv_timer_t *timer)
+{
+    LV_UNUSED(timer);
+
+    anvilPopupTimer = NULL;
+
+    lv_screen_load(ui_Screen2);
+
+    anvilPopupActive = false;
+}
+
+void screen_sequence_show_anvil_popup(void)
+{
+    if (anvilPopupActive)
+        return;
+
+    if (positionLocked)
+        return;
+
+    if (anvilPopupActive)
+        return;
+    anvilPopupActive = true;
+
+    lv_screen_load(ui_Screen3);
+
+    anvilPopupTimer =
+        lv_timer_create(
+            anvil_popup_timer_cb,
+            2000,
+            NULL);
+
+    lv_timer_set_repeat_count(
+        anvilPopupTimer,
+        1);
+}
+
+void screen_sequence_lock_position(void)
+{
+    if (positionLocked)
+        return;
+    if (anvilPopupActive)
+        return;
+
+    if (positionLocked)
+        return;
+    positionLocked = true;
+
+    sensorTrackingEnabled = false;
+
+    lv_obj_clear_flag(
+        ui_lockIcon,
+        LV_OBJ_FLAG_HIDDEN);
+}
+
+bool screen_sequence_is_locked(void)
+{
+    return positionLocked;
+}
+
+static void firing_popup_timer_cb(lv_timer_t *timer)
+{
+    LV_UNUSED(timer);
+
+    firingPopupTimer = NULL;
+
+    positionLocked = false;
+
+    sensorTrackingEnabled = true;
+
+    displayedPositionMM = 10.0f;
+    anvilPopupActive = false;
+    reset_marker();
+
+    lv_screen_load(ui_Screen2);
+}
+
+void screen_sequence_show_firing_complete(void)
+{
+    if (!positionLocked)
+        return;
+    if (anvilPopupActive)
+        return;
+    if (!positionLocked)
+        return;
+
+    lv_screen_load(ui_Screen4);
+
+    firingPopupTimer =
+        lv_timer_create(
+            firing_popup_timer_cb,
+            2000,
+            NULL);
+
+    lv_timer_set_repeat_count(
+        firingPopupTimer,
+        1);
+}
+
 /*==============================================================================
  *                      MARKER UPDATE HELPER
  *============================================================================*/
 
-static void update_marker(float progress)
+static void update_ui_from_position(float positionMM)
 {
-    lv_coord_t y;
-    float markerReading;
-    uint16_t sensorReading;
+    float progress;
+    lv_coord_t markerY;
+    lv_coord_t pistonY;
 
-    /* Clamp progress */
-    if (progress < 0.0f)
-        progress = 0.0f;
+    /*-----------------------------
+      Clamp position
+    ------------------------------*/
 
-    if (progress > 1.0f)
-        progress = 1.0f;
+    if (positionMM < 0.0f)
+        positionMM = 0.0f;
 
-    /*-------------------------------------------------------
-     * Marker Position
-     *------------------------------------------------------*/
+    if (positionMM > 10.0f)
+        positionMM = 10.0f;
 
-    y = MARKER_START_Y +
-        (lv_coord_t)((MARKER_END_Y - MARKER_START_Y) * progress);
+    /*-----------------------------
+      Convert mm → progress
 
-    lv_obj_set_y(ui_markerPointer, y);
+      10 mm = top
+      0 mm = bottom
+    ------------------------------*/
 
-    /*-------------------------------------------------------
-     * Piston Head Position
-     *
-     * Open (-32) -> Closed (-10)
-     *------------------------------------------------------*/
+    progress =
+        (10.0f - positionMM) / 10.0f;
 
-    lv_coord_t pistonY =
-        PISTON_HEAD_START_Y +
-        (lv_coord_t)((PISTON_HEAD_END_Y - PISTON_HEAD_START_Y) * progress);
+    /*-----------------------------
+      Marker Position
+    ------------------------------*/
 
-    lv_obj_set_y(ui_pistonHead, pistonY);
-
-    /*-------------------------------------------------------
-     * Marker Reading
-     *
-     * 3.0 -> 1.5
-     *------------------------------------------------------*/
-
-    markerReading =
-        MARKER_START_VALUE -
+    markerY =
+        MARKER_START_Y +
         progress *
-            (MARKER_START_VALUE - MARKER_END_VALUE);
+            (MARKER_END_Y - MARKER_START_Y);
+
+    // lv_obj_set_y(
+    //     ui_markerPointer,
+    //     markerY);
+
+    lv_obj_set_y(ui_markerContainer, markerY);
+
+    /*-----------------------------
+      Piston
+    ------------------------------*/
+
+    pistonY =
+        PISTON_HEAD_START_Y +
+        progress *
+            (PISTON_HEAD_END_Y -
+             PISTON_HEAD_START_Y);
+
+    lv_obj_set_y(
+        ui_pistonHead,
+        pistonY);
+
+    /*-----------------------------
+      Marker Label
+    ------------------------------*/
 
     snprintf(markerText,
              sizeof(markerText),
              "%.1f",
-             markerReading);
+             positionMM);
 
     lv_label_set_text(
         ui_markerReadingVal,
         markerText);
 
-    /*-------------------------------------------------------
-     * Top Left Reading
-     *
-     * 0 -> 15
-     *------------------------------------------------------*/
-
-    sensorReading =
-        (uint16_t)(progress * 15.0f);
+    /*-----------------------------
+      Optional Sensor Label
+    ------------------------------*/
 
     snprintf(sensorText,
              sizeof(sensorText),
-             "%u",
-             sensorReading);
+             "%.1f",
+             positionMM);
 
-    lv_label_set_text(
-        ui_leftTopSensorReadingValue,
-        sensorText);
+    // lv_label_set_text(
+    //     ui_leftTopSensorReadingValue,
+    //     sensorText);
 }
 
-/*==============================================================================
- *                      MARKER ANIMATION
- *============================================================================*/
-
-static void marker_anim_exec_cb(void *obj, int32_t value)
+bool screen_sequence_is_sensor_tracking_enabled(void)
 {
-    LV_UNUSED(obj);
-
-    float progress;
-
-    progress =
-        (float)value /
-        1000.0f;
-
-    update_marker(progress);
-}
-
-/*
- * Marker movement finished.
- *
- * Wait 5 seconds
- * before showing lock.
- */
-static void marker_anim_ready_cb(lv_anim_t *anim)
-{
-    LV_UNUSED(anim);
-
-    lockTimer =
-        lv_timer_create(
-            lock_timer_cb,
-            LOCK_DELAY_MS,
-            NULL);
-
-    lv_timer_set_repeat_count(
-        lockTimer,
-        1);
-}
-
-/*==============================================================================
- *                  START MARKER ANIMATION
- *============================================================================*/
-
-void screen_sequence_start_marker_animation(void)
-{
-
-    /* Reset labels */
-    update_marker(0.0f); // moves the marker back
-
-    lv_obj_add_flag(
-        ui_lockIcon,
-        LV_OBJ_FLAG_HIDDEN);
-
-    /*
-     * Animation
-     */
-
-    lv_anim_init(&markerAnim);
-
-    lv_anim_set_var(
-        &markerAnim,
-        ui_markerPointer);
-
-    /*
-     * Animate
-     * progress
-     * from
-     * 0
-     * to
-     * 1000
-     */
-
-    lv_anim_set_values(
-        &markerAnim,
-        0,
-        1000);
-
-    lv_anim_set_time(
-        &markerAnim,
-        MARKER_MOVE_TIME_MS);
-
-    lv_anim_set_exec_cb(
-        &markerAnim,
-        marker_anim_exec_cb);
-
-    lv_anim_set_path_cb(
-        &markerAnim,
-        lv_anim_path_linear);
-
-    lv_anim_set_completed_cb(
-        &markerAnim,
-        marker_anim_ready_cb);
-
-    lv_anim_start(
-        &markerAnim);
-}
-
-/*==============================================================================
- *                      SCREEN FLOW
- *============================================================================*/
-
-static void screen2_timer_cb(lv_timer_t *timer)
-{
-    LV_UNUSED(timer);
-
-    screenTimer = NULL;
-    lv_screen_load(ui_Screen3);
-
-    screenTimer =
-        lv_timer_create(
-            screen3_timer_cb,
-            SCREEN3_DISPLAY_TIME_MS,
-            NULL);
-
-    lv_timer_set_repeat_count(
-        screenTimer,
-        1);
-}
-
-static void screen3_timer_cb(lv_timer_t *timer)
-{
-    LV_UNUSED(timer);
-
-    screenTimer = NULL;
-    lv_screen_load(ui_Screen2);
-    reset_marker(); // marker position, readings, lock icon
-    /* Reset labels */
-    update_marker(0.0f);
-
-    screen_sequence_start_marker_animation();
-}
-
-/*==============================================================================
- *                      LOCK / SCREEN4 SEQUENCE
- *============================================================================*/
-
-static void lock_timer_cb(lv_timer_t *timer)
-{
-    LV_UNUSED(timer);
-
-    lockTimer = NULL;
-    lv_obj_clear_flag(
-        ui_lockIcon,
-        LV_OBJ_FLAG_HIDDEN);
-
-    /* Show lock icon */
-    lv_obj_clear_flag(
-        ui_lockIcon,
-        LV_OBJ_FLAG_HIDDEN);
-    /*
-     * Wait before switching
-     * to Screen4
-     */
-    screen4Timer =
-        lv_timer_create(
-            screen4_timer_cb,
-            SCREEN4_DELAY_MS,
-            NULL);
-
-    lv_timer_set_repeat_count(
-        screen4Timer,
-        1);
-}
-
-static void screen4_timer_cb(lv_timer_t *timer)
-{
-    LV_UNUSED(timer);
-
-    screen4Timer = NULL;
-    lv_screen_load(ui_Screen4);
+    return sensorTrackingEnabled;
 }
 
 /*==============================================================================
@@ -458,7 +372,10 @@ static void screen4_timer_cb(lv_timer_t *timer)
  *============================================================================*/
 static void reset_marker(void)
 {
-    update_marker(0.0f);
+    // HACK update_marker(0.0f);
+    displayedPositionMM = 10.0f;
+
+    update_ui_from_position(displayedPositionMM);
 
     lv_obj_set_y(
         ui_pistonHead,
@@ -471,6 +388,19 @@ static void reset_marker(void)
 /*==============================================================================
  *                      PUBLIC API
  *============================================================================*/
+
+void screen_sequence_update_position(float positionMM)
+{
+    if (positionLocked)
+        return;
+
+    // NOTE: THIS IS DONE TO SMOOTHEN OUT MARKER MOVEMENT ON THE SCREEN
+    // WE HAVE CREATED A LOW PASS FILTER
+    displayedPositionMM +=
+        (positionMM - displayedPositionMM) * 0.20f;
+
+    update_ui_from_position(displayedPositionMM);
+}
 
 void screen_sequence_start(void)
 {
@@ -496,40 +426,24 @@ void screen_sequence_stop(void)
         bootTimer = NULL;
     }
 
-    if (screenTimer)
+    if (anvilPopupTimer)
     {
-        lv_timer_del(screenTimer);
-        screenTimer = NULL;
+        lv_timer_del(anvilPopupTimer);
+        anvilPopupTimer = NULL;
     }
 
-    if (lockTimer)
+    if (firingPopupTimer)
     {
-        lv_timer_del(lockTimer);
-        lockTimer = NULL;
+        lv_timer_del(firingPopupTimer);
+        firingPopupTimer = NULL;
     }
-
-    if (screen4Timer)
-    {
-        lv_timer_del(screen4Timer);
-        screen4Timer = NULL;
-    }
-
-    /*
-     * Stop marker animation
-     */
-    lv_anim_delete(
-        ui_markerPointer,
-        marker_anim_exec_cb);
 }
 
 void screen_sequence_reset(void)
 {
     screen_sequence_stop();
 
-    /*
-     * Reset boot animation
-     */
-
+    /*Reset boot animation*/
     currentSquare = 0;
     for (int i = 0; i < 5; i++)
     {
@@ -538,9 +452,15 @@ void screen_sequence_reset(void)
             lv_color_hex(0x808080),
             LV_PART_MAIN);
     }
-    /*
-     * Reset marker
-     */
 
+    positionLocked = false;
+    anvilPopupActive = false;
+    sensorTrackingEnabled = false;
+    /* Reset marker */
     reset_marker();
+}
+
+void screen_sequence_show_firing_progress(void)
+{
+    lv_screen_load(ui_Screen5);
 }
