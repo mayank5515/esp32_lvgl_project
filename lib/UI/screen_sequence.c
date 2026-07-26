@@ -106,6 +106,7 @@ static void boot_finish_cb(lv_timer_t *timer)
     lv_screen_load(ui_Screen2);
 
     reset_marker();
+    // boot screen finished now display screen 2 with sensorTracking
     sensorTrackingEnabled = true;
 }
 /*==============================================================================
@@ -307,9 +308,11 @@ static void update_ui_from_position(float positionMM)
         progress *
             (MARKER_END_Y - MARKER_START_Y);
 
-    lv_obj_set_y(
-        ui_markerPointer,
-        markerY);
+    // lv_obj_set_y(
+    //     ui_markerPointer,
+    //     markerY);
+
+    lv_obj_set_y(ui_markerContainer, markerY);
 
     /*-----------------------------
       Piston

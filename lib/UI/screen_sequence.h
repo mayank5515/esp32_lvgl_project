@@ -35,9 +35,9 @@ extern "C"
      * Only destination needs to be configured.
      */
 
-#define MARKER_START_Y (-17)
+#define MARKER_START_Y (-22)
 // #define MARKER_END_Y 38
-#define MARKER_END_Y 56
+#define MARKER_END_Y 50
 
     /* Reading values */
 

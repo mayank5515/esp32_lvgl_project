@@ -12,6 +12,7 @@ lv_obj_t * uic_lockIcon;
 lv_obj_t * uic_markerReadingUnit;
 lv_obj_t * uic_markerReadingVal;
 lv_obj_t * uic_markerPointer;
+lv_obj_t * uic_markerContainer;
 lv_obj_t * uic_meterScale;
 lv_obj_t * uic_leftTopSensorReadingValueUnit;
 lv_obj_t * uic_leftTopSensorReadingValue;
@@ -28,6 +29,7 @@ lv_obj_t * ui_topLeftSensorReadingContainer = NULL;
 lv_obj_t * ui_leftTopSensorReadingValue = NULL;
 lv_obj_t * ui_leftTopSensorReadingValueUnit = NULL;
 lv_obj_t * ui_meterScale = NULL;
+lv_obj_t * ui_markerContainer = NULL;
 lv_obj_t * ui_markerPointer = NULL;
 lv_obj_t * ui_markerReadingVal = NULL;
 lv_obj_t * ui_markerReadingUnit = NULL;
@@ -124,15 +126,25 @@ void ui_Screen2_screen_init(void)
     lv_obj_add_flag(ui_meterScale, LV_OBJ_FLAG_CLICKABLE);     /// Flags
     lv_obj_remove_flag(ui_meterScale, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
 
-    ui_markerPointer = lv_image_create(ui_Screen2);
+    ui_markerContainer = lv_obj_create(ui_Screen2);
+    lv_obj_remove_style_all(ui_markerContainer);
+    lv_obj_set_width(ui_markerContainer, 36);
+    lv_obj_set_height(ui_markerContainer, 39);
+    lv_obj_set_x(ui_markerContainer, -9);
+    lv_obj_set_y(ui_markerContainer, -22);
+    lv_obj_set_align(ui_markerContainer, LV_ALIGN_CENTER);
+    lv_obj_remove_flag(ui_markerContainer, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+
+    ui_markerPointer = lv_image_create(ui_markerContainer);
     lv_image_set_src(ui_markerPointer, &ui_img_pointer_marker_icon_freeform_2_png);
     lv_obj_set_width(ui_markerPointer, LV_SIZE_CONTENT);   /// 32
     lv_obj_set_height(ui_markerPointer, LV_SIZE_CONTENT);    /// 25
-    lv_obj_set_x(ui_markerPointer, -8);
-    lv_obj_set_y(ui_markerPointer, -17);
+    lv_obj_set_x(ui_markerPointer, 1);
+    lv_obj_set_y(ui_markerPointer, 8);
     lv_obj_set_align(ui_markerPointer, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_markerPointer, LV_OBJ_FLAG_CLICKABLE);     /// Flags
     lv_obj_remove_flag(ui_markerPointer, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
+    lv_obj_set_style_transform_scale(ui_markerPointer, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_markerReadingVal = lv_label_create(ui_markerPointer);
     lv_obj_set_width(ui_markerReadingVal, LV_SIZE_CONTENT);   /// 1
@@ -143,7 +155,7 @@ void ui_Screen2_screen_init(void)
     lv_label_set_long_mode(ui_markerReadingVal, LV_LABEL_LONG_CLIP);
     lv_label_set_text(ui_markerReadingVal, "3.0");
     lv_obj_set_style_text_font(ui_markerReadingVal, &lv_font_montserrat_10, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_transform_scale(ui_markerReadingVal, 280, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_transform_scale(ui_markerReadingVal, 260, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_markerReadingUnit = lv_label_create(ui_markerPointer);
     lv_obj_set_width(ui_markerReadingUnit, LV_SIZE_CONTENT);   /// 1
@@ -155,16 +167,16 @@ void ui_Screen2_screen_init(void)
     lv_obj_set_style_text_font(ui_markerReadingUnit, &lv_font_montserrat_8, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_transform_scale(ui_markerReadingUnit, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    ui_lockIcon = lv_image_create(ui_Screen2);
+    ui_lockIcon = lv_image_create(ui_markerContainer);
     lv_image_set_src(ui_lockIcon, &ui_img_lock_screen_icon_cleaned_2_png);
     lv_obj_set_width(ui_lockIcon, LV_SIZE_CONTENT);   /// 24
     lv_obj_set_height(ui_lockIcon, LV_SIZE_CONTENT);    /// 23
-    lv_obj_set_x(ui_lockIcon, -2);
-    lv_obj_set_y(ui_lockIcon, 23);
+    lv_obj_set_x(ui_lockIcon, 5);
+    lv_obj_set_y(ui_lockIcon, -4);
     lv_obj_set_align(ui_lockIcon, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_lockIcon, LV_OBJ_FLAG_HIDDEN | LV_OBJ_FLAG_CLICKABLE);     /// Flags
     lv_obj_remove_flag(ui_lockIcon, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
-    lv_obj_set_style_transform_scale(ui_lockIcon, 200, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_transform_scale(ui_lockIcon, 160, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_pistonContainer = lv_obj_create(ui_Screen2);
     lv_obj_remove_style_all(ui_pistonContainer);
@@ -180,7 +192,7 @@ void ui_Screen2_screen_init(void)
     lv_obj_set_width(ui_pistonHead, LV_SIZE_CONTENT);   /// 36
     lv_obj_set_height(ui_pistonHead, LV_SIZE_CONTENT);    /// 39
     lv_obj_set_x(ui_pistonHead, 0);
-    lv_obj_set_y(ui_pistonHead, -32);
+    lv_obj_set_y(ui_pistonHead, -34);
     lv_obj_set_align(ui_pistonHead, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_pistonHead, LV_OBJ_FLAG_CLICKABLE);     /// Flags
     lv_obj_remove_flag(ui_pistonHead, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
@@ -189,7 +201,7 @@ void ui_Screen2_screen_init(void)
     lv_image_set_src(ui_pistonBottom, &ui_img_piston_bottom_refined_2_png);
     lv_obj_set_width(ui_pistonBottom, LV_SIZE_CONTENT);   /// 38
     lv_obj_set_height(ui_pistonBottom, LV_SIZE_CONTENT);    /// 70
-    lv_obj_set_x(ui_pistonBottom, 2);
+    lv_obj_set_x(ui_pistonBottom, 1);
     lv_obj_set_y(ui_pistonBottom, 18);
     lv_obj_set_align(ui_pistonBottom, LV_ALIGN_CENTER);
     lv_obj_add_flag(ui_pistonBottom, LV_OBJ_FLAG_CLICKABLE);     /// Flags
@@ -203,6 +215,7 @@ void ui_Screen2_screen_init(void)
     uic_leftTopSensorReadingValue = ui_leftTopSensorReadingValue;
     uic_leftTopSensorReadingValueUnit = ui_leftTopSensorReadingValueUnit;
     uic_meterScale = ui_meterScale;
+    uic_markerContainer = ui_markerContainer;
     uic_markerPointer = ui_markerPointer;
     uic_markerReadingVal = ui_markerReadingVal;
     uic_markerReadingUnit = ui_markerReadingUnit;
@@ -234,6 +247,8 @@ void ui_Screen2_screen_destroy(void)
     ui_leftTopSensorReadingValueUnit = NULL;
     uic_meterScale = NULL;
     ui_meterScale = NULL;
+    uic_markerContainer = NULL;
+    ui_markerContainer = NULL;
     uic_markerPointer = NULL;
     ui_markerPointer = NULL;
     uic_markerReadingVal = NULL;
