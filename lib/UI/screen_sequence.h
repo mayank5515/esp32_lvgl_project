@@ -77,6 +77,7 @@ extern "C"
 
     bool screen_sequence_is_sensor_tracking_enabled(void);
 
+    void screen_sequence_show_firing_progress(void);
 #ifdef __cplusplus
 }
 #endif

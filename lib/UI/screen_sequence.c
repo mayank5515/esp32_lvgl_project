@@ -452,3 +452,8 @@ void screen_sequence_reset(void)
     /* Reset marker */
     reset_marker();
 }
+
+void screen_sequence_show_firing_progress(void)
+{
+    lv_screen_load(ui_Screen5);
+}
