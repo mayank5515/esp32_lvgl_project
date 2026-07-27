@@ -71,6 +71,7 @@ PAUSE_BEFORE_FWD
 #define FWD_STOP_BTN 25
 #define REV_STOP_BTN 26
 // #define FIRE_START_BTN 33 // NOTE: Conflict with lock btn gpio
+// #define FIRE_START_BTN 33 // NOTE: Conflict with lock btn gpio
 
 #define FWD_RAMP_UP_TIME 60
 #define FWD_RAMP_DOWN_TIME 50
