@@ -34,12 +34,14 @@ PAUSE_BEFORE_FWD
 #include <lvgl.h>
 #include <TFT_eSPI.h>
 #include "generated/ui.h" // Import code layout map generated from SquareLine
-// #include "ui_sequence.h"
+#include <Wire.h>
+
 #include "screen_sequence.h"
 #include "sensor.h"
 
-#include <Wire.h>
 #include "as5600.h"
+
+#include "motor.h"
 
 #define mS_Delay 20
 
@@ -60,63 +62,15 @@ PAUSE_BEFORE_FWD
 #define LOCK_BUTTON_PIN 13 // changed from 33 to 13
 #define FIRE_BUTTON_PIN 33
 
-#define MOTOR_IN1_PIN 12 // changed from 14 to 12
-#define MOTOR_IN2_PIN 27
-
-#define MOTOR_FWD_CHANNEL 1
-#define MOTOR_REV_CHANNEL 2
-#define MOTOR_PWM_FREQ 20000
-#define MOTOR_PWM_RESOLUTION 8 // 0-255 duty //2^8
-
 #define FWD_STOP_BTN 25
 #define REV_STOP_BTN 26
-// #define FIRE_START_BTN 33 // NOTE: Conflict with lock btn gpio
-// #define FIRE_START_BTN 33 // NOTE: Conflict with lock btn gpio
 
-#define FWD_RAMP_UP_TIME 60
-#define FWD_RAMP_DOWN_TIME 50
-#define FWD_RUN_TIME 7000
-#define RVS_RAMP_UP_TIME 60
-#define RVS_RAMP_DOWN_TIME 50
-#define RVS_RUN_TIME 7000
-
-#define PAUSE_TIME 500
-
-// Set by button press events and consumed by motor state machine
-volatile bool forwardStopRequest = false;
-volatile bool reverseStopRequest = false;
-volatile bool firingStartRequest = false;
-
-volatile bool firingCycleCompleted = false;
 // Previous button states used for falling-edge detection
 bool prevAnvilBtn = HIGH;
 bool prevLockBtn = HIGH;
 bool prevFireBtn = HIGH;
 bool prevFwdBtn = HIGH;
 bool prevRevBtn = HIGH;
-
-enum MotorState
-{
-  IDLE, // motor state initially idle
-
-  FORWARD_RAMP_UP,
-  FORWARD_RUN,
-  PAUSE_BEFORE_REV, // CHANGE THIS TO FORWARD_PAUSE
-
-  REVERSE_RAMP_UP,
-  REVERSE_RUN,
-  PAUSE_BEFORE_FWD, // change this to REVERSE_PAUSE
-
-  COMPLETED,
-};
-
-// Current motor operating state
-MotorState motorState = IDLE; // changed from FORWARD_RAMP_UP TO IDLE , change this in motorControlTask
-
-int motorDuty = 0;
-
-// Timestamp used for state transition timing
-uint32_t stateTimer = 0;
 
 static uint32_t sensorUpdateTimer = 0;
 /*
@@ -192,7 +146,7 @@ void checkButtons()
   if ((prevFwdBtn == HIGH) && (fwdBtn == LOW))
   {
 
-    forwardStopRequest = true;
+    Motor_RequestForwardStop();
     Serial.println("Forward Stop Request");
   }
 
@@ -201,8 +155,7 @@ void checkButtons()
   //--------------------------------------------------
   if ((prevRevBtn == HIGH) && (revBtn == LOW))
   {
-    reverseStopRequest = true;
-
+    Motor_RequestReverseStop();
     Serial.println("Reverse Stop Request");
   }
 
@@ -231,9 +184,9 @@ void checkButtons()
   if (prevFireBtn == HIGH && fireBtn == LOW)
   {
     if (screen_sequence_is_locked() &&
-        motorState == IDLE)
+        Motor_IsIdle())
     {
-      firingStartRequest = true;
+      Motor_StartFiring();
     }
   }
 
@@ -242,183 +195,6 @@ void checkButtons()
   prevAnvilBtn = anvilBtn;
   prevLockBtn = lockBtn;
   prevFireBtn = fireBtn;
-}
-
-/**************************
- * @brief Motor state machine.
- *
- * Controls bidirectional motor operation with:
- *  - Forward soft start
- *  - Forward run
- *  - Pause
- *  - Reverse soft start
- *  - Reverse run
- *  - Pause
- *
- * Also supports immediate stop requests from external buttons.
- **************************/
-
-void MotorControlTask()
-{
-  uint32_t now = millis();
-
-  switch (motorState)
-  {
-
-  // IDLE STATE TO FORWARD_RAMP_UP WILL BE CHANGED BY FIRING KEY PRESS ()
-  case IDLE:
-  {
-    ledcWrite(MOTOR_FWD_CHANNEL, 0);
-    ledcWrite(MOTOR_REV_CHANNEL, 0);
-
-    if (firingStartRequest)
-    {
-      firingStartRequest = false;
-
-      motorDuty = 0;
-      stateTimer = millis();
-
-      screen_sequence_show_firing_progress();
-
-      motorState = FORWARD_RAMP_UP;
-    }
-
-    break;
-  }
-
-  case FORWARD_RAMP_UP:
-
-    if (now - stateTimer >= FWD_RAMP_UP_TIME) // FWD_SOFT_START_TIME
-    {
-      if (motorDuty < 255)
-      {
-        motorDuty += ((255 * mS_Delay) / FWD_RAMP_UP_TIME); // increase duty by 5% , -> 0 5 10 15
-        if (motorDuty > 255)
-          motorDuty = 255;
-        ledcWrite(MOTOR_REV_CHANNEL, 0);
-        ledcWrite(MOTOR_FWD_CHANNEL, motorDuty);
-        Serial.printf(
-            "[%8lu ms] FORWARD_RAMP_UP Duty=%3d (%3d%%)\r\n",
-            now,
-            motorDuty,
-            map(motorDuty, 0, 255, 0, 100));
-      }
-      else
-      {
-
-        Serial.println("Forward Full Speed");
-        stateTimer = millis();
-
-        motorState = FORWARD_RUN;
-      }
-    }
-    break;
-  case FORWARD_RUN:
-  {
-    reverseStopRequest = false;
-    if (forwardStopRequest)
-    {
-      forwardStopRequest = false;
-      // motorState = FORWARD_RAMP_DOWN;
-      motorState = PAUSE_BEFORE_REV; // just move here
-      stateTimer = millis();
-      Serial.println("PAUSE_BEFORE_REV triggered by GPIO14/D14");
-    }
-    else if (now - stateTimer >= FWD_RUN_TIME)
-    {
-      // motorState = FORWARD_RAMP_DOWN;
-      Serial.println("PAUSE_BEFORE_REV triggered after 7 secs");
-      motorState = PAUSE_BEFORE_REV; // just move here
-      stateTimer = millis();
-    }
-  }
-  break;
-
-  case PAUSE_BEFORE_REV:
-  {
-    if (now - stateTimer >= PAUSE_TIME) // 1sec pause
-    {
-      motorState = REVERSE_RAMP_UP;
-      stateTimer = millis();
-      Serial.println("PAUSE_BEFORE_REV");
-      motorDuty = 0;
-    }
-    ledcWrite(MOTOR_REV_CHANNEL, 0);
-    ledcWrite(MOTOR_FWD_CHANNEL, 0);
-  }
-  break;
-
-  case REVERSE_RAMP_UP:
-  {
-    if (now - stateTimer >= RVS_RAMP_UP_TIME)
-    {
-
-      if (motorDuty < 255)
-      {
-        motorDuty += ((255 * mS_Delay) / RVS_RAMP_UP_TIME);
-        if (motorDuty > 255)
-          motorDuty = 255;
-        ledcWrite(MOTOR_REV_CHANNEL, motorDuty);
-        ledcWrite(MOTOR_FWD_CHANNEL, 0);
-        Serial.printf(
-            "[%8lu ms] REVERSE_RAMP_UP Duty=%3d (%3d%%)\r\n",
-            now,
-            motorDuty,
-            map(motorDuty, 0, 255, 0, 100));
-      }
-      else
-      {
-        Serial.println("Reverse Full Speed");
-        stateTimer = millis();
-        motorState = REVERSE_RUN;
-      }
-    }
-  }
-  break;
-  case REVERSE_RUN:
-  {
-    forwardStopRequest = false;
-    if (reverseStopRequest)
-    {
-      reverseStopRequest = false;
-      // motorState = REVERSE_RAMP_DOWN;
-      Serial.println("PAUSE_BEFORE_FWD triggered  by GPIO27 / D27 ");
-      motorState = PAUSE_BEFORE_FWD; // just move here
-      stateTimer = millis();
-    }
-    else if (now - stateTimer >= RVS_RUN_TIME)
-    {
-      Serial.println("PAUSE_BEFORE_FWD triggered after 7 secs ");
-      // motorState = REVERSE_RAMP_DOWN;
-      motorState = PAUSE_BEFORE_FWD; // just move here
-      stateTimer = millis();
-    }
-  }
-  break;
-
-  case PAUSE_BEFORE_FWD:
-  {
-    Serial.println("PAUSE BEFORE FWD");
-    if (now - stateTimer >= PAUSE_TIME)
-    {
-      motorDuty = 0;
-      motorState = COMPLETED;
-    }
-
-    ledcWrite(MOTOR_REV_CHANNEL, 0);
-    ledcWrite(MOTOR_FWD_CHANNEL, 0);
-
-    break;
-  }
-
-  case COMPLETED:
-  {
-    Serial.println("COMPLETED !!");
-    firingCycleCompleted = true;
-    motorState = IDLE;
-    break;
-  }
-  }
 }
 
 /**************************
@@ -445,23 +221,8 @@ void setup()
   pinMode(ANVIL_BUTTON_PIN, INPUT_PULLUP);
   pinMode(LOCK_BUTTON_PIN, INPUT_PULLUP);
   pinMode(FIRE_BUTTON_PIN, INPUT_PULLUP);
-  pinMode(MOTOR_IN1_PIN, OUTPUT);
-  pinMode(MOTOR_IN2_PIN, OUTPUT);
   pinMode(FWD_STOP_BTN, INPUT_PULLUP);
   pinMode(REV_STOP_BTN, INPUT_PULLUP);
-
-  ledcSetup(MOTOR_FWD_CHANNEL, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
-  ledcSetup(MOTOR_REV_CHANNEL, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
-
-  ledcAttachPin(MOTOR_IN1_PIN, MOTOR_FWD_CHANNEL);
-
-  ledcAttachPin(MOTOR_IN2_PIN, MOTOR_REV_CHANNEL);
-
-  ledcWrite(MOTOR_FWD_CHANNEL, 0);
-  ledcWrite(MOTOR_REV_CHANNEL, 0);
-
-  digitalWrite(MOTOR_IN1_PIN, LOW);
-  digitalWrite(MOTOR_IN2_PIN, LOW);
 
   Wire.begin(
       I2C_SDA_PIN,
@@ -505,7 +266,7 @@ void setup()
   screen_sequence_start();
 
   Serial.printf("UI initialized\r\n\r\n");
-  stateTimer = millis();
+  Motor_Init();
 }
 
 /**************************
@@ -535,12 +296,12 @@ void loop()
     }
   }
 
-  if (firingCycleCompleted)
+  if (Motor_IsCycleCompleted())
   {
-    firingCycleCompleted = false;
+    Motor_ClearCycleCompleted();
     screen_sequence_show_firing_complete();
   }
 
   checkButtons();
-  MotorControlTask(); // FIXME: ADD IDLE AND COMPLETED STATE , COMPLETED STATE WILL BE THE LAST STATE WONT CHANGE
+  Motor_Task();
 }
