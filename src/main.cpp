@@ -38,10 +38,9 @@ PAUSE_BEFORE_FWD
 
 #include "screen_sequence.h"
 #include "sensor.h"
-
 #include "as5600.h"
-
 #include "motor.h"
+#include "hx711.h"
 
 #define mS_Delay 20
 
@@ -65,6 +64,9 @@ PAUSE_BEFORE_FWD
 #define FWD_STOP_BTN 25
 #define REV_STOP_BTN 26
 
+#define HX711_DATA_PIN 16
+#define HX711_CLOCK_PIN 17
+
 // Previous button states used for falling-edge detection
 bool prevAnvilBtn = HIGH;
 bool prevLockBtn = HIGH;
@@ -73,6 +75,8 @@ bool prevFwdBtn = HIGH;
 bool prevRevBtn = HIGH;
 
 static uint32_t sensorUpdateTimer = 0;
+
+HX711 loadCell;
 /*
 ======================================================
 Display (MDT0154C3IX-SPI)
@@ -93,8 +97,16 @@ ESP32 3V3    -> VCC
 ESP32 GND    -> GND
 
 MOTOR (PWM)
+
 GPIO14        -> MOTOR_IN1_PIN
 GPIO27        -> MOTOR_IN2_PIN
+
+BUTTONS
+GPIO32        -> ANVIL BUTTON PIN
+GPIO13        -> LOCK BUTTON PIN
+GPIO33        -> FIRE BUTTON PIN
+GPIO25        -> FWD STOP BTN PIN
+GPIO26        -> REV STOP BTN PIN
 ======================================================
 */
 
@@ -239,6 +251,15 @@ void setup()
     Serial.printf("Expected if hardware is not connected\r\n\r\n");
   }
 
+  /* -- LOAD CELL -- */
+  // HX711
+  loadCell.begin(
+      HX711_DATA_PIN,
+      HX711_CLOCK_PIN);
+
+  Serial.println("HX711 initialized");
+  /* -- LOAD CELL -- */
+
   tft.init();
   tft.setRotation(1);
   // NOTE: NEW CODE
@@ -261,9 +282,15 @@ void setup()
       NULL,
       sizeof(draw_buf),
       LV_DISPLAY_RENDER_MODE_PARTIAL);
-
+  // Serial.printf("Heap: %u\n", ESP.getFreeHeap());
   ui_init();
   screen_sequence_start();
+  // Serial.printf("Heap: %u\n", ESP.getFreeHeap());
+  // lv_mem_monitor_t mon;
+
+  // lv_mem_monitor(&mon);
+
+  // Serial.printf("Used: %u\n", mon.total_size - mon.free_size);
 
   Serial.printf("UI initialized\r\n\r\n");
   Motor_Init();
@@ -304,4 +331,12 @@ void loop()
 
   checkButtons();
   Motor_Task();
+  // HX711 TEST
+  if (loadCell.isReady())
+  {
+    int32_t raw = loadCell.read();
+
+    Serial.print("HX711 Raw: ");
+    Serial.println(raw);
+  }
 }
