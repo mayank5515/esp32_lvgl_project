@@ -106,14 +106,7 @@ static void boot_finish_cb(lv_timer_t *timer)
     lv_screen_load(ui_Screen2);
 
     reset_marker();
-<<<<<<< HEAD
-<<<<<<< HEAD
     // boot screen finished now display screen 2 with sensorTracking
-=======
->>>>>>> 6bfb465 (NOT DONE , CREATED NEW LOGIC FOR BUTTON DRIVEN SCREEN flow)
-=======
-    // boot screen finished now display screen 2 with sensorTracking
->>>>>>> e160255 (rebase this shit)
     sensorTrackingEnabled = true;
 }
 /*==============================================================================

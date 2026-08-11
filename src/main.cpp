@@ -1,4 +1,4 @@
-// DATE : 15/07/2026 TIME : 4:17 PM
+// DATE : 24/07/2026 TIME : 4:00 PM
 // THIS IS WORKING CODE , WE HAVE TESTED THE WORKING OF FWD AND REV STOP BUTTONS AND RAMP_UP , RUN STATES (in both FWD , REV directions)
 // --- LOGS ---- //
 
@@ -37,9 +37,9 @@ PAUSE_BEFORE_FWD
 #include <Wire.h>
 
 // #include "screen_sequence.h"
-#include "sensor.h"
-#include "as5600.h"
-#include "motor.h"
+// #include "sensor.h"
+// #include "as5600.h"
+// #include "motor.h"
 #include "hx711.h"
 
 // #define mS_Delay 20
@@ -53,7 +53,7 @@ PAUSE_BEFORE_FWD
 // #define TFT_DC_PIN 2
 // #define TFT_RST_PIN 4
 
-/* HALL EFFECT SENSOR */
+// /* HALL EFFECT SENSOR */
 // #define I2C_SDA_PIN 21
 // #define I2C_SCL_PIN 22
 
@@ -61,18 +61,8 @@ PAUSE_BEFORE_FWD
 // #define LOCK_BUTTON_PIN 13 // changed from 33 to 13
 // #define FIRE_BUTTON_PIN 33
 
-#define MOTOR_IN1_PIN 14
-#define MOTOR_IN2_PIN 27
-
-#define MOTOR_FWD_CHANNEL 1
-#define MOTOR_REV_CHANNEL 2
-#define MOTOR_PWM_FREQ 20000
-#define MOTOR_PWM_RESOLUTION 8 // 0-255 duty //2^8
-
-#define FWD_STOP_BTN 25
-#define REV_STOP_BTN 26
-#define FWD_STOP_BTN 25
-#define REV_STOP_BTN 26
+// #define FWD_STOP_BTN 25
+// #define REV_STOP_BTN 26
 
 #define HX711_DATA_PIN 16
 #define HX711_CLOCK_PIN 17
@@ -88,28 +78,6 @@ PAUSE_BEFORE_FWD
 // bool prevFireBtn = HIGH;
 // bool prevFwdBtn = HIGH;
 // bool prevRevBtn = HIGH;
-
-// enum MotorState
-// {
-//   IDLE, // motor state initially idle
-
-//   FORWARD_RAMP_UP,
-//   FORWARD_RUN,
-//   FORWARD_RAMP_DOWN,
-//   PAUSE_BEFORE_REV,
-//   REVERSE_RAMP_UP,
-//   REVERSE_RUN,
-//   REVERSE_RAMP_DOWN,
-//   PAUSE_BEFORE_FWD
-// };
-
-// // Current motor operating state
-// MotorState motorState = IDLE; // changed from FORWARD_RAMP_UP TO IDLE , change this in motorControlTask
-
-// int motorDuty = 0;
-
-// Timestamp used for state transition timing
-// uint32_t stateTimer = 0;
 
 // static uint32_t sensorUpdateTimer = 0;
 
@@ -149,7 +117,7 @@ GPIO26        -> REV STOP BTN PIN
 
 // TFT_eSPI tft = TFT_eSPI();
 // #define DRAW_BUF_SIZE (SCREEN_WIDTH * SCREEN_HEIGHT / 10 * (LV_COLOR_DEPTH / 8))
-// LVGL partial frame buf**r used for display rendering
+// // LVGL partial frame buf**r used for display rendering
 // uint32_t draw_buf[DRAW_BUF_SIZE / 4];
 
 /**************************
@@ -209,54 +177,41 @@ GPIO26        -> REV STOP BTN PIN
 //   }
 
 //   //-------------------------
+//   // Anvil
+//   //-------------------------
+
+//   if (prevAnvilBtn == HIGH && anvilBtn == LOW)
+//   {
+//     screen_sequence_show_anvil_popup();
+//   }
+
+//   //-------------------------
+//   // Lock
+//   //-------------------------
+
+//   if (prevLockBtn == HIGH && lockBtn == LOW)
+//   {
+//     screen_sequence_lock_position();
+//   }
+
+//   //-------------------------
 //   // Fire
 //   //-------------------------
 
-// if (prevFireBtn == HIGH && fireBtn == LOW)
-// {
-//   if (screen_sequence_is_locked() &&
-//       Motor_IsIdle())
+//   if (prevFireBtn == HIGH && fireBtn == LOW)
 //   {
-//     Motor_StartFiring();
+//     if (screen_sequence_is_locked() &&
+//         Motor_IsIdle())
+//     {
+//       Motor_StartFiring();
+//     }
 //   }
-// }
 
-//-------------------------
-// Anvil
-//-------------------------
-
-// if (prevAnvilBtn == HIGH && anvilBtn == LOW)
-// {
-//   screen_sequence_show_anvil_popup();
-// }
-
-//-------------------------
-// Lock
-//-------------------------
-
-// if (prevLockBtn == HIGH && lockBtn == LOW)
-// {
-//   screen_sequence_lock_position();
-// }
-
-//-------------------------
-// Fire
-//-------------------------
-
-// if (prevFireBtn == HIGH && fireBtn == LOW)
-// {
-//   if (screen_sequence_is_locked() &&
-//       motorState == IDLE)
-//   {
-//     firingStartRequest = true;
-//   }
-// }
-
-// prevFwdBtn = fwdBtn;
-// prevRevBtn = revBtn;
-// prevAnvilBtn = anvilBtn;
-// prevLockBtn = lockBtn;
-// prevFireBtn = fireBtn;
+//   prevFwdBtn = fwdBtn;
+//   prevRevBtn = revBtn;
+//   prevAnvilBtn = anvilBtn;
+//   prevLockBtn = lockBtn;
+//   prevFireBtn = fireBtn;
 // }
 
 /**************************
@@ -394,7 +349,7 @@ void setup()
 {
   Serial.begin(115200);
 
-  // Serial.printf("System Boot");
+  Serial.printf("System Boot");
 
   // pinMode(ANVIL_BUTTON_PIN, INPUT_PULLUP);
   // pinMode(LOCK_BUTTON_PIN, INPUT_PULLUP);
@@ -439,7 +394,7 @@ void setup()
 
   // tft.init();
   // tft.setRotation(1);
-  // NOTE: NEW CODE
+  // // NOTE: NEW CODE
 
   // tft.fillScreen(TFT_BLACK);
   // lv_init();
@@ -459,7 +414,7 @@ void setup()
   //     NULL,
   //     sizeof(draw_buf),
   //     LV_DISPLAY_RENDER_MODE_PARTIAL);
-  // Serial.printf("Heap: %u\n", ESP.getFreeHeap());
+  // // Serial.printf("Heap: %u\n", ESP.getFreeHeap());
   // ui_init();
   // screen_sequence_start();
   // Serial.printf("Heap: %u\n", ESP.getFreeHeap());
@@ -471,7 +426,6 @@ void setup()
 
   // Serial.printf("UI initialized\r\n\r\n");
   // Motor_Init();
-
   delay(3000);
 }
 
@@ -490,7 +444,7 @@ void loop()
   // lv_timer_handler();    // Updates display arrays and processes dynamic events asynchronously // "UI Scheduler"
   // delay(mS_Delay);       // helps lvgl time synchronized with real time that
 
-  // MY NEW CODE FOR SCREENS
+  // // MY NEW CODE FOR SCREENS
   // if (screen_sequence_is_sensor_tracking_enabled())
   // {
   //   if (millis() - sensorUpdateTimer >= 75)
@@ -510,7 +464,6 @@ void loop()
 
   // checkButtons();
   // Motor_Task();
-
   /*
    * HX711 continuous reading
    *
@@ -532,7 +485,25 @@ void loop()
 
     Serial.print("\t| average (10): ");
     Serial.println(loadCell.getUnits(10), 1);
-
     delay(1000);
   }
+
+  /*
+   * IMPORTANT:
+   * The original HX711 example powers the ADC down for 5 seconds:
+   *
+   *     scale.power_down();
+   *     delay(5000);
+   *     scale.power_up();
+   *
+   * We are NOT doing that here because this main.cpp also controls:
+   *   - LVGL
+   *   - TFT
+   *   - buttons
+   *   - motor state machine
+   *
+   * A blocking 5-second delay would stop those parts of your application.
+   *
+   * If you specifically want to test power-down later, do it separately.
+   */
 }
