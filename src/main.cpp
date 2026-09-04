@@ -480,11 +480,48 @@ void loop()
    */
   if (loadCell.isReady())
   {
+
+    // 1. Read signed raw HX711 value
+    int32_t signedRaw = loadCell.read();
+
+    // 2. Convert signed raw to unsigned 24-bit representation
+    uint32_t unsignedRaw =
+        static_cast<uint32_t>(signedRaw) & 0xFFFFFFUL;
+
+    // 3. Differential voltage in mV
+    double differentialVoltage_mV =
+        (static_cast<double>(signedRaw) * 13.2) / 8388607.0;
+
+    // 4. Positive voltage in mV
+    double positiveVoltage_mV =
+        ((static_cast<double>(signedRaw) + 8388607.0) * 13.2) / 8388607.0;
+
+    // 5. Print everything
+    Serial.println();
+    Serial.println("========================================");
+
+    Serial.print("Unsigned Raw         : ");
+    Serial.println(unsignedRaw);
+
+    Serial.print("Signed Raw           : ");
+    Serial.println(signedRaw);
+
+    Serial.print("Differential Voltage : ");
+    Serial.print(differentialVoltage_mV, 6);
+    Serial.println(" mV");
+
+    Serial.print("Positive Voltage     : ");
+    Serial.print(positiveVoltage_mV, 6);
+    Serial.println(" mV");
+
     Serial.print("one reading:       ");
     Serial.print(loadCell.getUnits(), 1);
 
     Serial.print("\t| average (10): ");
     Serial.println(loadCell.getUnits(10), 1);
+
+    Serial.println("========================================");
+
     delay(1000);
   }
 
