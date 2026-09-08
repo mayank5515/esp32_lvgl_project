@@ -30,8 +30,10 @@ float Sensor_GetAngle(void)
     return AS5600_ReadAngleDegrees();
 }
 
+// returning value from AS5600_ReadAngleDegrees();
 float Sensor_GetPositionMM(void)
 {
-    float angle = Sensor_GetAngle();
-    return (angle * 10.0f) / 360.0f;
+    // float angle = Sensor_GetAngle();
+    // return (angle * 10.0f) / 360.0f;
+    return AS5600_ReadAngleDegrees();
 }

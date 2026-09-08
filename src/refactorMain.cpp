@@ -31,14 +31,11 @@ NEW LOGIC (Part of refactored code): -- Button 3 is fireBtn will handle MGB only
 IMP NOTE: Firing button will handle the firing of the motor and is not dependent on firing of the lockBtn being done before pressing the fireBtn , Fire Btn will handle MGB Motor only !!
 */
 
-//--------------------------------------------------------------------
-// MODULE SELECTION
-//--------------------------------------------------------------------
 // THESE MACROS REPRESENT MODULE
 #define ENABLE_AS5600_ENCODER
-#define ENABLE_MGB_MOTOR
-#define ENABLE_UI_DISPLAY
-#define ENABLE_HX711_LOAD_CELL
+// #define ENABLE_MGB_MOTOR
+// #define ENABLE_UI_DISPLAY
+// #define ENABLE_HX711_LOAD_CELL
 
 #include <Arduino.h>
 
@@ -82,6 +79,9 @@ IMP NOTE: Firing button will handle the firing of the motor and is not dependent
 #define LOCK_BUTTON_PIN 13 // changed from 33 to 13
 #endif
 
+//--------------------------------------------------------------------
+// ENCODER
+//--------------------------------------------------------------------
 #ifdef ENABLE_AS5600_ENCODER
 // /* HALL EFFECT SENSOR */
 #define I2C_SDA_PIN 21
@@ -255,7 +255,7 @@ void AS5600_ModuleInit()
         Serial.println("AS5600 not detected");
     }
 }
-// stores encoder sensor value in mm into g_PositionMM variable
+// stores encoder sensor value in new_position_mm into g_PositionMM variable
 void AS5600_ModuleTask()
 {
     g_PositionMM = Sensor_GetPositionMM();
@@ -576,18 +576,7 @@ void loop()
 
 #ifdef ENABLE_AS5600_ENCODER
 
-    static uint32_t encoderPrintTimer = 0;
-
     AS5600_ModuleTask();
-
-    if (millis() - encoderPrintTimer >= 1000)
-    {
-        encoderPrintTimer = millis();
-
-        Serial.printf(
-            "Encoder: %f\n",
-            g_PositionMM);
-    }
 
 #endif
 
