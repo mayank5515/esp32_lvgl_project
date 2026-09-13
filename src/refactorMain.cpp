@@ -1,27 +1,50 @@
-/* UI initialized
-[    1116 ms] FORWARD_RAMP_UP Duty= 85 ( 33%)
-[    1137 ms] FORWARD_RAMP_UP Duty=170 ( 66%)
-[    1157 ms] FORWARD_RAMP_UP Duty=255 (100%)
-Forward Full Speed
-PAUSE_BEFORE_REV triggered by GPIO14/D14
-PAUSE_BEFORE_REV
-[    8753 ms] REVERSE_RAMP_UP Duty= 85 ( 33%)
-[    8774 ms] REVERSE_RAMP_UP Duty=170 ( 66%)
-[    8794 ms] REVERSE_RAMP_UP Duty=255 (100%)
-Reverse Full Speed
-PAUSE_BEFORE_FWD triggered after 7 secs
-PAUSE_BEFORE_FWD
-*/
 
 /*
- * Controls bidirectional motor operation with:
- *  - Forward soft start
- *  - Forward run
- *  - Pause
- *  - Reverse soft start
- *  - Reverse run
- *  - Pause
- */
+======================================================
+Display (MDT0154C3IX-SPI)
+
+GPIO23 -> TFT MOSI
+GPIO18 -> TFT SCLK
+GPIO5  -> TFT CS
+GPIO2  -> TFT DC
+GPIO4  -> TFT RST
+
+======================================================
+ESP32 3V3    -> VCC
+ESP32 GND    -> GND
+
+
+--> AS5600 (I2C)
+
+GPIO21 -> SDA
+GPIO22 -> SCL
+
+--> MMC5603 (I2C)
+
+GPIOXX -> SDA
+GPIOXX -> SCL
+
+
+--> MOTOR (PWM)
+
+GPIO14        -> MOTOR_IN1_PIN
+GPIO27        -> MOTOR_IN2_PIN
+
+--> HX711 LOAD CELL
+
+GPIO16        -> HX711 DATA PIN
+GPIO17        -> HX711 CLOCK PIN
+
+BUTTONS
+GPIO32        -> ANVIL BUTTON PIN
+GPIO13        -> LOCK BUTTON PIN
+GPIO33        -> FIRE BUTTON PIN
+GPIO25        -> FWD STOP BTN PIN
+GPIO26        -> REV STOP BTN PIN
+
+
+======================================================
+*/
 
 /* -> Btn Driven flow for screen we have three buttons , button 1,2 & 3
 -- Button 1 (anvilBtn) is responsbile for showing anvil attached pop-up screen
@@ -33,6 +56,7 @@ IMP NOTE: Firing button will handle the firing of the motor and is not dependent
 
 // THESE MACROS REPRESENT MODULE
 #define ENABLE_AS5600_ENCODER
+#define ENABLE_MMC5603_MAGNETOMETER
 // #define ENABLE_MGB_MOTOR
 // #define ENABLE_UI_DISPLAY
 // #define ENABLE_HX711_LOAD_CELL
@@ -47,9 +71,16 @@ IMP NOTE: Firing button will handle the firing of the motor and is not dependent
 #endif
 
 #ifdef ENABLE_AS5600_ENCODER
-#include <Wire.h>
 #include "sensor.h" //abstraction over as5600
 #include "as5600.h"
+#endif
+
+#if defined(ENABLE_AS5600_ENCODER) || defined(ENABLE_MMC5603_MAGNETOMETER)
+#include <Wire.h>
+#endif
+
+#ifdef ENABLE_MMC5603_MAGNETOMETER
+#include "mmc5603.h"
 #endif
 
 #ifdef ENABLE_MGB_MOTOR
@@ -84,8 +115,13 @@ IMP NOTE: Firing button will handle the firing of the motor and is not dependent
 //--------------------------------------------------------------------
 #ifdef ENABLE_AS5600_ENCODER
 // /* HALL EFFECT SENSOR */
-#define I2C_SDA_PIN 21
-#define I2C_SCL_PIN 22
+#define AS5600_SDA_PIN 21
+#define AS5600_SCL_PIN 22
+#endif
+
+#ifdef ENABLE_MMC5603_MAGNETOMETER
+#define MMC5603_SDA_PIN 27
+#define MMC5603_SCL_PIN 14
 #endif
 
 #ifdef ENABLE_MGB_MOTOR
@@ -135,6 +171,71 @@ void UI_ProcessButtons()
 
     prevAnvilBtn = anvilBtn;
     prevLockBtn = lockBtn;
+}
+
+#endif
+
+//----------------------------------------------------
+// MMC5603 MODULE
+//----------------------------------------------------
+#ifdef ENABLE_MMC5603_MAGNETOMETER
+
+TwoWire MMC5603_I2C = TwoWire(1); // bus num
+
+MMC5603 mmc5603(MMC5603_I2C);
+
+// Latest MMC5603 values
+int32_t g_MMC5603_X = 0;
+int32_t g_MMC5603_Y = 0;
+int32_t g_MMC5603_Z = 0;
+
+// Initialization
+void MMC5603_ModuleInit()
+{
+    MMC5603_I2C.begin(MMC5603_SDA_PIN, MMC5603_SCL_PIN);
+    if (mmc5603.begin())
+    {
+        Serial.println("MMC5603 detected");
+    }
+    else
+    {
+        Serial.println("MMC5603 not detected");
+    }
+}
+
+// Periodic MMC5603 task
+void MMC5603_ModuleTask()
+{
+    static uint32_t mmc5603Timer = 0;
+
+    // Read every 100 ms
+    if (millis() - mmc5603Timer < 100)
+    {
+        return;
+    }
+
+    mmc5603Timer = millis();
+
+    int32_t x;
+    int32_t y;
+    int32_t z;
+
+    if (mmc5603.readMagnetometer(x, y, z))
+    {
+        g_MMC5603_X = x;
+        g_MMC5603_Y = y;
+        g_MMC5603_Z = z;
+
+        Serial.printf(
+            "MMC5603 | X: %ld | Y: %ld | Z: %ld\n",
+            (long)g_MMC5603_X,
+            (long)g_MMC5603_Y,
+            (long)g_MMC5603_Z);
+    }
+    else
+    {
+        Serial.println("MMC5603 read failed");
+    }
 }
 
 #endif
@@ -243,8 +344,8 @@ float g_PositionMM = 0;
 void AS5600_ModuleInit()
 {
     Wire.begin(
-        I2C_SDA_PIN,
-        I2C_SCL_PIN);
+        AS5600_SDA_PIN,
+        AS5600_SCL_PIN);
 
     if (AS5600_Init())
     {
@@ -263,38 +364,6 @@ void AS5600_ModuleTask()
 
 #endif
 
-/*
-======================================================
-Display (MDT0154C3IX-SPI)
-
-ESP32 GPIO23 -> TFT MOSI
-ESP32 GPIO18 -> TFT SCLK
-ESP32 GPIO5  -> TFT CS
-ESP32 GPIO2  -> TFT DC
-ESP32 GPIO4  -> TFT RST
-
-======================================================
-AS5600 (I2C)
-
-ESP32 GPIO21 -> SDA
-ESP32 GPIO22 -> SCL
-
-ESP32 3V3    -> VCC
-ESP32 GND    -> GND
-
-MOTOR (PWM)
-
-GPIO14        -> MOTOR_IN1_PIN
-GPIO27        -> MOTOR_IN2_PIN
-
-BUTTONS
-GPIO32        -> ANVIL BUTTON PIN
-GPIO13        -> LOCK BUTTON PIN
-GPIO33        -> FIRE BUTTON PIN
-GPIO25        -> FWD STOP BTN PIN
-GPIO26        -> REV STOP BTN PIN
-======================================================
-*/
 #ifdef ENABLE_UI_DISPLAY
 
 TFT_eSPI tft = TFT_eSPI();
@@ -526,6 +595,12 @@ void setup()
     AS5600_ModuleInit();
 #endif
 
+#ifdef ENABLE_MMC5603_MAGNETOMETER
+
+    MMC5603_ModuleInit();
+
+#endif
+
 #ifdef ENABLE_HX711_LOAD_CELL
     HX711_ModuleInit();
 #endif
@@ -577,6 +652,12 @@ void loop()
 #ifdef ENABLE_AS5600_ENCODER
 
     AS5600_ModuleTask();
+
+#endif
+
+#ifdef ENABLE_MMC5603_MAGNETOMETER
+
+    MMC5603_ModuleTask();
 
 #endif
 
